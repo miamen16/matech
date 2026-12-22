@@ -4,6 +4,21 @@ Custom theme for [MATECH Communication LLC](https://www.matechmea.com) (structur
 
 The theme owns the **design** (templates, styles, block markup). Content types, block registration, settings and forms live in the companion plugin **matech-core**, included in this repository in the [`matech-core/`](matech-core) folder.
 
+## Screenshots
+
+![Homepage on desktop](.github/screenshots/home-desktop.jpg)
+
+| Mobile | Partners directory | Client portfolio (Projects page) |
+|---|---|---|
+| <img src=".github/screenshots/home-mobile.jpg" alt="Homepage on mobile" width="220"> | <img src=".github/screenshots/partners.jpg" alt="Partners page: partner cards with logo, industry, description and country" width="320"> | <img src=".github/screenshots/projects.jpg" alt="Projects page: government clients grouped by sub-group" width="320"> |
+
+<details>
+<summary>Full homepage</summary>
+
+![Full homepage: hero, company overview, solution domains, capabilities, industries, partners, vendors, projects, call to action and footer](.github/screenshots/home-full.jpg)
+
+</details>
+
 ## Requirements
 
 - WordPress 6.6 or later (tested up to 7.2)
