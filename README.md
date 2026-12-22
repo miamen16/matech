@@ -2,22 +2,22 @@
 
 Custom theme for [MATECH Communication LLC](https://www.matechmea.com) (structured cabling, fiber optics and digital infrastructure in Egypt and the region). The site is built entirely with the block editor: every page is made of MATECH blocks that editors manage in WordPress, with no hard-coded page content.
 
-The theme owns the **design** (templates, styles, block markup). Content types, block registration, settings and forms live in the companion plugin **matech-core**, which is not in this repository.
+The theme owns the **design** (templates, styles, block markup). Content types, block registration, settings and forms live in the companion plugin **matech-core**, included in this repository in the [`matech-core/`](matech-core) folder.
 
 ## Requirements
 
 - WordPress 6.6 or later (tested up to 7.2)
 - PHP 8.1 or later
-- The **matech-core** plugin, active. Without it the theme shows an admin notice and falls back to default texts, but blocks, projects, partners, clients, vendors, products and the quote form are not available.
+- The **matech-core** plugin (folder `matech-core/`), active. Without it the theme shows an admin notice and falls back to default texts, but blocks, projects, partners, clients, vendors, products and the quote form are not available.
 - Node.js 20 or later, only to rebuild the assets
 
 ## Installation
 
-1. Download this repository as a ZIP, or clone it into `wp-content/themes/matech`.
-2. Install and activate the matech-core plugin.
-3. Activate **MATECH Communication** in **Appearance → Themes**.
+1. Download this repository as a ZIP (or clone it).
+2. **Plugin:** copy the `matech-core` folder to `wp-content/plugins/matech-core` and activate **MATECH Core** in **Plugins**.
+3. **Theme:** copy the rest of the repository (everything except `matech-core/`) to `wp-content/themes/matech` and activate **MATECH Communication** in **Appearance → Themes**.
 
-The compiled CSS and JavaScript are committed in `build/`, so the theme works without a build step.
+Compiled assets are committed (`build/` in the theme and in the plugin), so neither needs a build step.
 
 ## Development
 
@@ -28,7 +28,7 @@ npm run build   # production build into build/
 npm run lint    # JavaScript and SCSS linting
 ```
 
-Sources are in `assets/src` (SCSS and JS) and are compiled with `@wordpress/scripts` (see `webpack.config.js`).
+Theme sources are in `assets/src` (SCSS and JS) and are compiled with `@wordpress/scripts` (see `webpack.config.js`). The plugin has its own `package.json`: run the same commands inside `matech-core/` to rebuild the block editor script (`matech-core/build/`).
 
 ## Structure
 
@@ -44,6 +44,7 @@ Sources are in `assets/src` (SCSS and JS) and are compiled with `@wordpress/scri
 | `page-templates/` | Templates that mark a page's role (Solution Domain, System Integration, Contact…) |
 | `theme.json` | Editor presets: colours, font sizes, spacing |
 | `DESIGN-SYSTEM.md` | Design rules: colours, typography, spacing, components |
+| `matech-core/` | The companion plugin: content types (projects, partners, clients, vendors, products, inquiries), MATECH blocks and their editor controls, MATECH Settings, quote form and inquiries, migrations |
 
 ## Design system
 

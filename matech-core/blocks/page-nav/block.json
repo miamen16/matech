@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/page-nav",
+	"title": "On-page links",
+	"category": "matech",
+	"icon": "menu",
+	"description": "A row of links to sections on this page (by their HTML anchor), with optional counts such as {government_clients}.",
+	"keywords": [
+		"navigation",
+		"anchors",
+		"subnav",
+		"jump"
+	],
+	"textdomain": "matech-core",
+	"attributes": {
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		},
+		"hidden": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false
+	}
+}

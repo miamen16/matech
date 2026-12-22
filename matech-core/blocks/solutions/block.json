@@ -1,0 +1,79 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/solutions",
+	"title": "Solution domains",
+	"category": "matech",
+	"icon": "networking",
+	"description": "Live grid of the published solution domain pages (the pages under Solutions that use the Solution Domain template), with an optional intro tile. New, edited or removed domain pages appear here automatically.",
+	"keywords": [
+		"solutions",
+		"domains",
+		"services",
+		"grid"
+	],
+	"textdomain": "matech-core",
+	"attributes": {
+		"showIntro": {
+			"type": "boolean",
+			"default": true
+		},
+		"introLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"introText": {
+			"type": "string",
+			"default": ""
+		},
+		"introLinks": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		},
+		"cardLinkLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"limit": {
+			"type": "number",
+			"default": 0
+		},
+		"hidden": {
+			"type": "boolean",
+			"default": false
+		},
+		"layout": {
+			"type": "string",
+			"enum": [
+				"cards",
+				"rows",
+				"links",
+				"categories"
+			],
+			"default": "cards"
+		},
+		"excludeCurrent": {
+			"type": "boolean",
+			"default": true
+		},
+		"quoteLinkLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"textSource": {
+			"type": "string",
+			"enum": [
+				"summary",
+				"intro"
+			],
+			"default": "summary"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false
+	}
+}

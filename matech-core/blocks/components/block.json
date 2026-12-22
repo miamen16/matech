@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/components",
+	"title": "Domain components",
+	"category": "matech",
+	"icon": "screenoptions",
+	"description": "The components of a solution domain (the 'Components' field of the domain page) with request-a-quote links. Shows this page's components unless you choose another domain page.",
+	"keywords": [
+		"components",
+		"categories",
+		"domain"
+	],
+	"textdomain": "matech-core",
+	"attributes": {
+		"page": {
+			"type": "number",
+			"default": 0
+		},
+		"linkLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"hidden": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false
+	}
+}

@@ -1,0 +1,20 @@
+{
+  "name": "matech-core",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Editor build for the MATECH Core plugin: content blocks and sidebar fields.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "wp-scripts build",
+    "start": "wp-scripts start",
+    "lint:js": "wp-scripts lint-js assets/src",
+    "lint:css": "wp-scripts lint-style \"assets/src/**/*.scss\"",
+    "lint": "npm run lint:js && npm run lint:css"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "37.2.0"
+  }
+}

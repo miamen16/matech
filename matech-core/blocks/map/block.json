@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/map",
+	"title": "Map",
+	"category": "matech",
+	"icon": "location",
+	"description": "Location map of the address in MATECH Settings. Loads only after the visitor clicks (privacy and speed).",
+	"keywords": [
+		"map",
+		"location",
+		"directions",
+		"google"
+	],
+	"textdomain": "matech-core",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"hidden": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false
+	}
+}

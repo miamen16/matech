@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/catalog",
+	"title": "Product catalog",
+	"category": "matech",
+	"icon": "search",
+	"description": "The full product catalog with category, brand and search filters and paging. Shown once products are published.",
+	"keywords": [
+		"catalog",
+		"products",
+		"filter",
+		"search",
+		"shop"
+	],
+	"textdomain": "matech-core",
+	"attributes": {
+		"hidden": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"multiple": false
+	}
+}

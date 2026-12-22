@@ -1,0 +1,65 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/cta",
+	"title": "Call to action",
+	"category": "matech",
+	"icon": "megaphone",
+	"description": "Navy call-to-action band with a button and the phone number. Uses the texts from MATECH Settings unless you write custom ones.",
+	"keywords": [
+		"cta",
+		"quote",
+		"call to action",
+		"contact"
+	],
+	"textdomain": "matech-core",
+	"attributes": {
+		"useGlobal": {
+			"type": "boolean",
+			"default": true
+		},
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"solution": {
+			"type": "string",
+			"default": ""
+		},
+		"showPhone": {
+			"type": "boolean",
+			"default": true
+		},
+		"hidden": {
+			"type": "boolean",
+			"default": false
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [
+			"full"
+		]
+	}
+}

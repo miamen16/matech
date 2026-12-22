@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/facts",
+	"title": "Key facts",
+	"category": "matech",
+	"icon": "list-view",
+	"description": "Short label/value pairs (e.g. Established · 2021). Values can use placeholders such as {year_founded}, {headquarters} or {tagline}.",
+	"keywords": [
+		"facts",
+		"key figures",
+		"details"
+	],
+	"textdomain": "matech-core",
+	"attributes": {
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		},
+		"hidden": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false
+	}
+}

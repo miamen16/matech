@@ -1,0 +1,149 @@
+// Editor-only UI for the MATECH blocks and sidebar panels.
+// (Front-end design comes from the theme's stylesheets.)
+
+.is-matech-hidden {
+	opacity: 0.55;
+	outline: 2px dashed #d63638;
+	outline-offset: -2px;
+}
+
+.matech-hidden-notice {
+	margin: 0 0 1rem;
+}
+
+.matech-icon-picker {
+	align-items: flex-end;
+
+	.components-combobox-control {
+		flex: 1;
+	}
+
+	&__preview {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		border: 1px solid #ddd;
+		border-radius: 4px;
+
+		svg {
+			width: 22px;
+			height: 22px;
+		}
+	}
+
+	&__item {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+
+		svg {
+			width: 18px;
+			height: 18px;
+		}
+	}
+}
+
+.matech-image-control__preview {
+	display: block;
+	max-width: 100%;
+	max-height: 160px;
+	margin-bottom: 8px;
+	border-radius: 4px;
+	object-fit: cover;
+}
+
+.matech-link-fields {
+	display: grid;
+	gap: 12px;
+	margin-bottom: 16px;
+
+	&__title {
+		margin: 0;
+		font-weight: 600;
+	}
+}
+
+.matech-repeater-item {
+	display: grid;
+	gap: 10px;
+	margin-bottom: 16px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid #e0e0e0;
+
+	&__title {
+		margin: 0;
+		font-weight: 600;
+	}
+}
+
+.matech-details-panel__fields {
+	display: grid;
+	gap: 16px;
+}
+
+.matech-panel-media {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 8px;
+	padding: 0;
+	list-style: none;
+
+	img {
+		width: 56px;
+		height: 56px;
+		border-radius: 3px;
+		object-fit: cover;
+	}
+
+	&__file {
+		font-size: 12px;
+		word-break: break-all;
+	}
+}
+
+.matech-team-placeholder {
+	display: grid;
+	place-items: center;
+	min-height: 16rem;
+	padding: 24px;
+	border: 1px dashed #c3c4c7;
+	border-radius: 8px;
+	color: #50575e;
+	font-size: 13px;
+	text-align: center;
+}
+
+.matech-live-preview {
+	min-height: 40px;
+
+	// Previews are not interactive in the editor.
+	a,
+	button {
+		pointer-events: none;
+	}
+}
+
+// Repeater (Key facts, On-page links).
+.matech-items__item {
+	margin-block-end: 16px;
+	padding: 12px;
+	border: 1px solid #e0e0e0;
+	border-radius: 2px;
+
+	.components-base-control {
+		margin-block-end: 8px;
+	}
+}
+
+.matech-items__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.matech-field-info {
+	color: #757575;
+}

@@ -1,0 +1,97 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/hero",
+	"title": "Hero",
+	"category": "matech",
+	"icon": "cover-image",
+	"description": "Large opening banner: eyebrow, title with highlighted words, text, two buttons, an image or the network-rack illustration, two floating badges and an optional statistics strip.",
+	"keywords": [
+		"hero",
+		"banner",
+		"header",
+		"intro"
+	],
+	"textdomain": "matech-core",
+	"providesContext": {
+		"matech/inHero": "inHero"
+	},
+	"attributes": {
+		"inHero": {
+			"type": "boolean",
+			"default": true
+		},
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 1
+		},
+		"primaryLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"primaryUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"primaryQuote": {
+			"type": "boolean",
+			"default": true
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"secondaryUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"visual": {
+			"type": "string",
+			"enum": [
+				"illustration",
+				"image",
+				"none"
+			],
+			"default": "illustration"
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
+		"badges": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		},
+		"hidden": {
+			"type": "boolean",
+			"default": false
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"multiple": true,
+		"align": [
+			"full"
+		]
+	}
+}

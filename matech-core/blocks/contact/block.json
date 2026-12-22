@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/contact",
+	"title": "Contact & quote form",
+	"category": "matech",
+	"icon": "email-alt",
+	"description": "The Request a Quote form next to the contact details from MATECH Settings (phone, email, website, address, directions).",
+	"keywords": [
+		"contact",
+		"form",
+		"quote",
+		"inquiry"
+	],
+	"textdomain": "matech-core",
+	"attributes": {
+		"formTitle": {
+			"type": "string",
+			"default": ""
+		},
+		"formIntro": {
+			"type": "string",
+			"default": ""
+		},
+		"detailsTitle": {
+			"type": "string",
+			"default": ""
+		},
+		"hidden": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"multiple": false
+	}
+}

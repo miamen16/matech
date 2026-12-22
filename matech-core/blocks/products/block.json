@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/products",
+	"title": "Product showcase",
+	"category": "matech",
+	"icon": "products",
+	"description": "Live product cards from the Products menu: the newest products, optionally from one category or brand. Hidden on the website while there are no matching products.",
+	"keywords": [
+		"products",
+		"catalog",
+		"stock",
+		"showcase"
+	],
+	"textdomain": "matech-core",
+	"attributes": {
+		"category": {
+			"type": "string",
+			"default": ""
+		},
+		"brand": {
+			"type": "string",
+			"default": ""
+		},
+		"limit": {
+			"type": "number",
+			"default": 4
+		},
+		"columns": {
+			"type": "number",
+			"default": 4
+		},
+		"hidden": {
+			"type": "boolean",
+			"default": false
+		},
+		"currentDomain": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false
+	}
+}

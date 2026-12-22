@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/stat",
+	"title": "Statistic",
+	"category": "matech",
+	"icon": "performance",
+	"description": "One figure: value, optional prefix/suffix and a label.",
+	"parent": [ "matech/stats" ],
+	"textdomain": "matech-core",
+	"usesContext": [ "matech/inHero", "matech/statsAnimate" ],
+	"attributes": {
+		"value": { "type": "string", "default": "" },
+		"prefix": { "type": "string", "default": "" },
+		"suffix": { "type": "string", "default": "" },
+		"label": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"reusable": false
+	}
+}

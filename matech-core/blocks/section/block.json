@@ -1,0 +1,107 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/section",
+	"title": "Section",
+	"category": "matech",
+	"icon": "align-wide",
+	"description": "A page section with an optional heading (eyebrow, title, introduction) and any content blocks inside. Choose the background, spacing and alignment, or hide it.",
+	"keywords": [
+		"section",
+		"container",
+		"heading",
+		"band"
+	],
+	"textdomain": "matech-core",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"intro": {
+			"type": "string",
+			"default": ""
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 2
+		},
+		"background": {
+			"type": "string",
+			"enum": [
+				"default",
+				"muted",
+				"dark",
+				"deep"
+			],
+			"default": "default"
+		},
+		"spacing": {
+			"type": "string",
+			"enum": [
+				"default",
+				"small",
+				"tight",
+				"none"
+			],
+			"default": "default"
+		},
+		"backgroundImageId": {
+			"type": "number",
+			"default": 0
+		},
+		"actionLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"actionUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"hidden": {
+			"type": "boolean",
+			"default": false
+		},
+		"headingAlign": {
+			"type": "string",
+			"enum": [
+				"start",
+				"center"
+			],
+			"default": "start"
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		},
+		"decoration": {
+			"type": "boolean",
+			"default": false
+		},
+		"headingSize": {
+			"type": "string",
+			"enum": [
+				"default",
+				"small"
+			],
+			"default": "default"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [
+			"full"
+		]
+	},
+	"example": {
+		"attributes": {
+			"eyebrow": "About MATECH",
+			"title": "Section title"
+		}
+	}
+}

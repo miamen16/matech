@@ -1,0 +1,43 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/clients",
+	"title": "Client portfolio",
+	"category": "matech",
+	"icon": "building",
+	"description": "Clients from the Clients menu (one group): a list of names with notes, a directory grouped by sub-group (sector, description, country), or a logo wall.",
+	"keywords": [
+		"clients",
+		"portfolio",
+		"customers",
+		"references"
+	],
+	"textdomain": "matech-core",
+	"attributes": {
+		"group": {
+			"type": "string",
+			"default": "government"
+		},
+		"layout": {
+			"type": "string",
+			"enum": [
+				"list",
+				"directory",
+				"logos"
+			],
+			"default": "list"
+		},
+		"showNames": {
+			"type": "boolean",
+			"default": true
+		},
+		"hidden": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false
+	}
+}

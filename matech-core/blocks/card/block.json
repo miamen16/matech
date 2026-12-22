@@ -1,0 +1,76 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/card",
+	"title": "Card",
+	"category": "matech",
+	"icon": "id-alt",
+	"description": "One card: icon or image, title, text and an optional link.",
+	"parent": [
+		"matech/cards"
+	],
+	"textdomain": "matech-core",
+	"usesContext": [
+		"matech/cardVariant",
+		"matech/cardHeading",
+		"matech/cardNumbered"
+	],
+	"attributes": {
+		"icon": {
+			"type": "string",
+			"default": ""
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
+		"meta": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"linkLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"hidden": {
+			"type": "boolean",
+			"default": false
+		},
+		"points": {
+			"type": "string",
+			"default": ""
+		},
+		"rangeStart": {
+			"type": "string",
+			"default": ""
+		},
+		"rangeEnd": {
+			"type": "string",
+			"default": ""
+		},
+		"pointsStyle": {
+			"type": "string",
+			"enum": [
+				"checklist",
+				"rows"
+			],
+			"default": "checklist"
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false
+	}
+}

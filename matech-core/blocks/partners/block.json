@@ -1,0 +1,49 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/partners",
+	"title": "Partner logos",
+	"category": "matech",
+	"icon": "groups",
+	"description": "Live logo wall of the published partners (Partners menu): all of them, or the ones you pick. Partners without a logo show their name.",
+	"keywords": [
+		"partners",
+		"logos",
+		"brands",
+		"vendors"
+	],
+	"textdomain": "matech-core",
+	"attributes": {
+		"include": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "number"
+			}
+		},
+		"limit": {
+			"type": "number",
+			"default": 0
+		},
+		"showIndustry": {
+			"type": "boolean",
+			"default": true
+		},
+		"hidden": {
+			"type": "boolean",
+			"default": false
+		},
+		"layout": {
+			"type": "string",
+			"enum": [
+				"logos",
+				"directory"
+			],
+			"default": "logos"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false
+	}
+}

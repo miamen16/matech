@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/vendors",
+	"title": "Vendors",
+	"category": "matech",
+	"icon": "store",
+	"description": "Live list of the published vendors (Vendors menu): logo, name, industry, description and website — as cards or as a logo wall. Separate from the Partners menu.",
+	"keywords": [
+		"vendors",
+		"brands",
+		"suppliers",
+		"logos"
+	],
+	"textdomain": "matech-core",
+	"attributes": {
+		"layout": {
+			"type": "string",
+			"enum": [
+				"cards",
+				"logos"
+			],
+			"default": "cards"
+		},
+		"showText": {
+			"type": "boolean",
+			"default": true
+		},
+		"limit": {
+			"type": "number",
+			"default": 0
+		},
+		"hidden": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false
+	}
+}

@@ -1,0 +1,83 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/media-text",
+	"title": "Image & text",
+	"category": "matech",
+	"icon": "align-pull-left",
+	"description": "Two columns: a heading with any text, lists, quotes or buttons on one side and an image on the other.",
+	"keywords": [
+		"image",
+		"text",
+		"media",
+		"split",
+		"about"
+	],
+	"textdomain": "matech-core",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"intro": {
+			"type": "string",
+			"default": ""
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 2
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
+		"imagePosition": {
+			"type": "string",
+			"enum": [
+				"left",
+				"right"
+			],
+			"default": "right"
+		},
+		"background": {
+			"type": "string",
+			"enum": [
+				"default",
+				"muted",
+				"dark"
+			],
+			"default": "default"
+		},
+		"hidden": {
+			"type": "boolean",
+			"default": false
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		},
+		"media": {
+			"type": "string",
+			"enum": [
+				"image",
+				"team"
+			],
+			"default": "image"
+		},
+		"teamEquipment": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [
+			"full"
+		]
+	}
+}

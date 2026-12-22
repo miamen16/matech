@@ -1,0 +1,105 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/page-hero",
+	"title": "Page hero",
+	"category": "matech",
+	"icon": "format-image",
+	"description": "Opening banner of an inner page: breadcrumbs, eyebrow, title (the page title unless you type another), introduction (the page excerpt unless you type one), up to two buttons, and an optional background photo or icon panel.",
+	"keywords": [
+		"hero",
+		"header",
+		"banner",
+		"title"
+	],
+	"textdomain": "matech-core",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"intro": {
+			"type": "string",
+			"default": ""
+		},
+		"showBreadcrumbs": {
+			"type": "boolean",
+			"default": true
+		},
+		"primaryLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"primaryUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"primaryQuote": {
+			"type": "boolean",
+			"default": true
+		},
+		"primarySolution": {
+			"type": "string",
+			"default": ""
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"secondaryUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"background": {
+			"type": "string",
+			"enum": [
+				"pattern",
+				"featured",
+				"none"
+			],
+			"default": "pattern"
+		},
+		"panel": {
+			"type": "string",
+			"enum": [
+				"none",
+				"domain",
+				"services",
+				"lines"
+			],
+			"default": "none"
+		},
+		"panelIcon": {
+			"type": "string",
+			"default": ""
+		},
+		"panelLines": {
+			"type": "string",
+			"default": ""
+		},
+		"panelCaption": {
+			"type": "string",
+			"default": ""
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		},
+		"hidden": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [
+			"full"
+		],
+		"multiple": false
+	}
+}

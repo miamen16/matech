@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/stats",
+	"title": "Statistics",
+	"category": "matech",
+	"icon": "chart-bar",
+	"description": "Key figures (number + label). Numbers can count up when they scroll into view.",
+	"keywords": [ "stats", "numbers", "figures", "counter" ],
+	"textdomain": "matech-core",
+	"usesContext": [ "matech/inHero" ],
+	"providesContext": { "matech/statsAnimate": "animate" },
+	"attributes": {
+		"columns": { "type": "number", "default": 4 },
+		"animate": { "type": "boolean", "default": true },
+		"hidden": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"anchor": true,
+		"html": false
+	}
+}

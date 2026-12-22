@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/services",
+	"title": "Services",
+	"category": "matech",
+	"icon": "hammer",
+	"description": "The technical services listed on the System Integration page (its 'Services' field): as numbered cards, navy tiles or a checklist.",
+	"keywords": [
+		"services",
+		"integration",
+		"technical"
+	],
+	"textdomain": "matech-core",
+	"attributes": {
+		"layout": {
+			"type": "string",
+			"enum": [
+				"cards",
+				"tiles",
+				"checklist"
+			],
+			"default": "cards"
+		},
+		"columns": {
+			"type": "number",
+			"default": 2
+		},
+		"hidden": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false
+	}
+}

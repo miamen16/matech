@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "matech/cards",
+	"title": "Card grid",
+	"category": "matech",
+	"icon": "grid-view",
+	"description": "A responsive grid of cards (icon, title, text, link). Add, remove and drag cards to reorder them.",
+	"keywords": [
+		"cards",
+		"grid",
+		"services",
+		"features",
+		"solutions"
+	],
+	"textdomain": "matech-core",
+	"providesContext": {
+		"matech/cardVariant": "variant",
+		"matech/cardHeading": "cardHeadingLevel",
+		"matech/cardNumbered": "numbered"
+	},
+	"attributes": {
+		"columns": {
+			"type": "number",
+			"default": 3
+		},
+		"variant": {
+			"type": "string",
+			"enum": [
+				"default",
+				"elevated",
+				"feature",
+				"dark",
+				"capability",
+				"sector",
+				"pillar",
+				"pillar-dark",
+				"service",
+				"related",
+				"info"
+			],
+			"default": "default"
+		},
+		"cardHeadingLevel": {
+			"type": "number",
+			"default": 3
+		},
+		"numbered": {
+			"type": "boolean",
+			"default": false
+		},
+		"hidden": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false
+	}
+}
