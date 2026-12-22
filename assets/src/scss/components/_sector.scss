@@ -1,0 +1,104 @@
+// Homepage: industries we serve (five tiles).
+@use "../tools/mixins" as *;
+
+.c-sectors {
+	@include reset-list;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--mt-space-md);
+
+	@include mq(md) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--mt-grid-gap);
+	}
+
+	@include mq(lg) {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
+}
+
+// Odd last tile spans the row on two-column layouts.
+@include mq-down(md) {
+
+	.c-sector:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+}
+
+.c-sector {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--mt-space-xs);
+	padding: var(--mt-space-lg);
+	overflow: hidden;
+	border: 1px solid var(--mt-color-border);
+	border-radius: var(--mt-radius-lg);
+	background: var(--mt-white);
+	transition:
+		transform var(--mt-duration) var(--mt-ease-out),
+		box-shadow var(--mt-duration) var(--mt-ease-out),
+		border-color var(--mt-duration) var(--mt-ease-out);
+
+	&::after {
+		position: absolute;
+		bottom: 0;
+		inset-inline: 0;
+		height: 3px;
+		background: var(--mt-color-accent);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform var(--mt-duration-slow) var(--mt-ease-out);
+		content: "";
+	}
+
+	&:hover {
+		border-color: var(--mt-navy-200);
+		box-shadow: var(--mt-shadow-lg);
+		transform: translateY(-4px);
+
+		&::after {
+			transform: scaleX(1);
+		}
+
+		.c-sector__icon {
+			background: var(--mt-navy-800);
+			color: var(--mt-gold-500);
+		}
+	}
+
+	@include mq(md) {
+		padding: var(--mt-space-xl) var(--mt-space-lg);
+	}
+}
+
+.c-sector__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 3.25rem;
+	height: 3.25rem;
+	margin-block-end: var(--mt-space-sm);
+	border-radius: var(--mt-radius);
+	background: var(--mt-color-icon-bg);
+	color: var(--mt-color-icon);
+	transition:
+		background-color var(--mt-duration) var(--mt-ease-out),
+		color var(--mt-duration) var(--mt-ease-out);
+
+	.c-icon {
+		width: 1.625rem;
+		height: 1.625rem;
+	}
+}
+
+.c-sector__title {
+	margin: 0;
+	font-size: 1.125rem;
+}
+
+.c-sector__text {
+	margin: 0;
+	font-size: var(--mt-fs-sm);
+	color: var(--mt-color-text-muted);
+}

@@ -1,0 +1,120 @@
+// Homepage: solutions hub — intro tile + 7 domain cards (4-column grid).
+@use "../../tools/mixins" as *;
+
+.c-solutions-grid {
+	@include reset-list;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--mt-grid-gap);
+
+	@include mq(sm) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@include mq(lg) {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	> li {
+		display: flex;
+	}
+
+	.c-card {
+		flex: 1;
+	}
+
+	// Compact feature cards in the 4-column layout.
+	.c-card__body {
+
+		@include mq(lg) {
+			padding: var(--mt-space-lg);
+		}
+	}
+
+	.c-card__title {
+		font-size: 1.125rem;
+	}
+
+	.c-card__text {
+		font-size: var(--mt-fs-sm);
+	}
+}
+
+.c-solutions-intro {
+	position: relative;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--mt-space-xs);
+	padding: var(--mt-space-xl) var(--mt-space-lg);
+	overflow: hidden;
+	border-radius: var(--mt-radius-lg);
+	background: linear-gradient(160deg, var(--mt-navy-900), var(--mt-navy-800));
+
+	&::before {
+		position: absolute;
+		top: 0;
+		inset-inline-start: 0;
+		width: 3rem;
+		height: 3px;
+		background: var(--mt-color-accent);
+		content: "";
+	}
+
+	.c-button--link {
+		align-self: flex-start;
+	}
+}
+
+.c-solutions-intro__number {
+	font-size: 4.5rem;
+	font-weight: var(--mt-fw-bold);
+	line-height: 0.9;
+	letter-spacing: var(--mt-ls-display);
+	color: var(--mt-gold-500);
+}
+
+.c-solutions-intro__label {
+	margin: 0;
+	font-size: var(--mt-fs-h4);
+	font-weight: var(--mt-fw-bold);
+	color: var(--mt-color-heading);
+}
+
+.c-solutions-intro__text {
+	margin: 0 0 auto;
+	padding-block-end: var(--mt-space-md);
+	font-size: var(--mt-fs-sm);
+	color: var(--mt-color-text-muted);
+}
+
+// Phones: compact horizontal cards (icon | title + text), so seven
+// domains don't become a very long column. The whole card stays clickable.
+@include mq-down(sm) {
+
+	.c-solutions-grid .c-card__body {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: var(--mt-space-2xs) var(--mt-space-md);
+		padding: var(--mt-space-md);
+	}
+
+	.c-solutions-grid .c-card__top {
+		grid-row: span 3;
+		margin: 0;
+	}
+
+	.c-solutions-grid .c-card__number,
+	.c-solutions-grid .c-card__cta {
+		display: none;
+	}
+
+	.c-solutions-grid .c-card__icon {
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+
+	.c-solutions-grid .c-card__title {
+		font-size: var(--mt-fs-base);
+	}
+}

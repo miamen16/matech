@@ -1,0 +1,171 @@
+// Homepage: company overview + team card.
+@use "../tools/mixins" as *;
+
+.c-home-overview .c-section-heading {
+	margin-block-end: var(--mt-space-lg);
+}
+
+.c-home-overview .t-lead {
+	margin-block-end: 0;
+}
+
+.c-team-card {
+	position: relative;
+	overflow: hidden;
+	padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+	border: 1px solid var(--mt-color-border);
+	border-radius: var(--mt-radius-xl);
+	background: var(--mt-white);
+	box-shadow: var(--mt-shadow-lg);
+
+	&::before {
+		position: absolute;
+		top: 0;
+		inset-inline-start: 0;
+		width: 4rem;
+		height: 3px;
+		background: var(--mt-color-accent);
+		content: "";
+	}
+}
+
+.c-team-card__head {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--mt-space-md);
+}
+
+.c-team-card__icon {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 3rem;
+	height: 3rem;
+	border-radius: var(--mt-radius);
+	background: var(--mt-navy-800);
+	color: var(--mt-gold-500);
+}
+
+.c-team-card__eyebrow {
+	margin: 0 0 var(--mt-space-2xs);
+	font-size: var(--mt-fs-eyebrow);
+	font-weight: var(--mt-fw-bold);
+	letter-spacing: var(--mt-ls-eyebrow);
+	text-transform: uppercase;
+	color: var(--mt-color-eyebrow);
+}
+
+.c-team-card__title {
+	margin: 0;
+	font-weight: var(--mt-fw-semibold);
+	line-height: var(--mt-lh-snug);
+	color: var(--mt-color-heading);
+}
+
+.c-team-card__total {
+	display: flex;
+	align-items: baseline;
+	gap: var(--mt-space-sm);
+	margin-block: var(--mt-space-xl) var(--mt-space-md);
+}
+
+.c-team-card__number {
+	font-size: clamp(3.5rem, 2.6rem + 3vw, 5rem);
+	font-weight: var(--mt-fw-bold);
+	line-height: 0.9;
+	letter-spacing: var(--mt-ls-display);
+	color: var(--mt-color-heading);
+	font-variant-numeric: tabular-nums;
+}
+
+.c-team-card__unit {
+	font-weight: var(--mt-fw-medium);
+	color: var(--mt-color-text-muted);
+}
+
+// Proportional team composition bar.
+.c-team-bar {
+	display: flex;
+	gap: 3px;
+	height: 0.75rem;
+	overflow: hidden;
+	border-radius: var(--mt-radius-pill);
+}
+
+.c-team-bar__segment {
+	flex-basis: 0;
+	border-radius: 2px;
+	transform-origin: left;
+
+	&--engineers {
+		background: var(--mt-navy-800);
+	}
+
+	&--supervisors {
+		background: var(--mt-navy-500);
+	}
+
+	&--technicians {
+		background: var(--mt-gold-500);
+	}
+
+	.has-reveal [data-reveal] & {
+		transform: scaleX(0);
+		transition: transform var(--mt-duration-slower) var(--mt-ease-out) 300ms;
+	}
+
+	.has-reveal [data-reveal].is-revealed & {
+		transform: none;
+	}
+}
+
+.c-team-legend {
+	@include reset-list;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mt-space-sm) var(--mt-space-xl);
+	margin-block-start: var(--mt-space-md);
+
+	li {
+		display: flex;
+		align-items: baseline;
+		gap: var(--mt-space-xs);
+		font-size: var(--mt-fs-sm);
+		color: var(--mt-color-text-muted);
+
+		&::before {
+			width: 0.625rem;
+			height: 0.625rem;
+			border-radius: 2px;
+			content: "";
+		}
+	}
+
+	strong {
+		font-size: var(--mt-fs-base);
+		color: var(--mt-color-heading);
+	}
+}
+
+.c-team-legend__item--engineers::before {
+	background: var(--mt-navy-800);
+}
+
+.c-team-legend__item--supervisors::before {
+	background: var(--mt-navy-500);
+}
+
+.c-team-legend__item--technicians::before {
+	background: var(--mt-gold-500);
+}
+
+.c-team-card__equipment {
+	margin-block-start: var(--mt-space-xl);
+	padding-block-start: var(--mt-space-lg);
+	border-block-start: 1px solid var(--mt-color-border);
+
+	.c-team-card__eyebrow {
+		margin-block-end: var(--mt-space-md);
+	}
+}

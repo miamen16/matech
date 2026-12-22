@@ -1,0 +1,100 @@
+// Section heading
+// ----------------------------------------------------------------------------
+// Eyebrow with gold signal bar (or "01" index, echoing the company
+// profile's numbered sections) → title → intro. Optional end-aligned
+// action. Colours come from semantic tokens, so it adapts to dark sections.
+// ----------------------------------------------------------------------------
+@use "../tools/mixins" as *;
+
+.c-section-heading {
+	margin-block-end: var(--mt-space-2xl);
+
+	@include mq(lg) {
+		margin-block-end: var(--mt-space-3xl);
+	}
+}
+
+.c-section-heading--center {
+	max-width: 50rem;
+	margin-inline: auto;
+	text-align: center;
+
+	.c-section-heading__eyebrow {
+		justify-content: center;
+	}
+
+	.c-section-heading__intro {
+		margin-inline: auto;
+	}
+}
+
+.c-section-heading--split {
+
+	@include mq(md) {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: var(--mt-space-2xl);
+	}
+}
+
+.c-section-heading__text {
+	max-width: 50rem;
+}
+
+.c-section-heading__action {
+	flex-shrink: 0;
+	margin-block-start: var(--mt-space-md);
+
+	@include mq(md) {
+		margin-block-start: 0;
+	}
+}
+
+.c-section-heading__eyebrow,
+.is-style-matech-eyebrow {
+	display: flex;
+	align-items: center;
+	gap: var(--mt-space-sm);
+	margin: 0 0 var(--mt-space-md);
+	font-size: var(--mt-fs-eyebrow);
+	font-weight: var(--mt-fw-bold);
+	letter-spacing: var(--mt-ls-eyebrow);
+	text-transform: uppercase;
+	color: var(--mt-color-eyebrow);
+
+	// Gold signal bar.
+	&::before {
+		flex-shrink: 0;
+		width: 1.75rem;
+		height: 2px;
+		background: var(--mt-color-accent);
+		content: "";
+	}
+}
+
+.c-section-heading__number {
+	font-family: var(--mt-font-mono);
+	letter-spacing: 0.04em;
+	color: var(--mt-color-heading);
+}
+
+.c-section-heading__title {
+	margin: 0;
+	font-size: var(--mt-fs-h2);
+	line-height: var(--mt-lh-heading);
+	letter-spacing: var(--mt-ls-heading);
+}
+
+.c-section-heading--large .c-section-heading__title {
+	font-size: var(--mt-fs-h1);
+	line-height: var(--mt-lh-tight);
+}
+
+.c-section-heading__intro {
+	max-width: 42rem;
+	margin: var(--mt-space-md) 0 0;
+	font-size: var(--mt-fs-lead);
+	line-height: 1.6;
+	color: var(--mt-color-text-muted);
+}

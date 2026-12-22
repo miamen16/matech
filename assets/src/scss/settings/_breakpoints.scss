@@ -1,0 +1,14 @@
+// Mobile-first breakpoints (min-width).
+// Keep "lg" in sync with DESKTOP_QUERY in js/modules/mobile-nav.js.
+//   sm   640  large phones (landscape)
+//   md   768  tablets (portrait)
+//   lg  1024  tablets (landscape), small laptops: desktop navigation starts
+//   xl  1280  laptops / desktops
+//   2xl 1536  large desktops
+$breakpoints: (
+	sm: 640px,
+	md: 768px,
+	lg: 1024px,
+	xl: 1280px,
+	"2xl": 1536px,
+);

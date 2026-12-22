@@ -1,0 +1,46 @@
+// Numbered pagination.
+@use "../tools/mixins" as *;
+
+.c-pagination {
+	margin-block-start: var(--mt-space-2xl);
+}
+
+.c-pagination__list {
+	@include reset-list;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--mt-space-xs);
+}
+
+.c-pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2.75rem;
+	height: 2.75rem;
+	padding-inline: var(--mt-space-xs);
+	border: 1px solid var(--mt-color-border);
+	border-radius: var(--mt-radius);
+	color: var(--mt-color-heading);
+	font-weight: var(--mt-fw-semibold);
+	text-decoration: none;
+	transition:
+		border-color var(--mt-duration-fast) var(--mt-ease-out),
+		background-color var(--mt-duration-fast) var(--mt-ease-out);
+
+	&.current {
+		border-color: var(--mt-navy-800);
+		background: var(--mt-navy-800);
+		color: var(--mt-white);
+	}
+
+	&.dots {
+		border-color: transparent;
+	}
+}
+
+.c-pagination a.page-numbers:hover {
+	border-color: var(--mt-color-heading);
+	background: var(--mt-color-bg-subtle);
+}

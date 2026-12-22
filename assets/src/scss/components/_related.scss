@@ -1,0 +1,97 @@
+// Related content: compact link rows (other domains, explore further).
+@use "../tools/mixins" as *;
+
+.c-related-grid {
+	@include reset-list;
+	display: grid;
+	gap: var(--mt-space-md);
+
+	@include mq(sm) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@include mq(lg) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	> li {
+		display: flex;
+	}
+}
+
+.c-related-link {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: var(--mt-space-md);
+	padding: var(--mt-space-md) var(--mt-space-lg);
+	border: 1px solid var(--mt-color-border);
+	border-radius: var(--mt-radius-lg);
+	background: var(--mt-white);
+	color: var(--mt-color-text);
+	text-decoration: none;
+	transition:
+		border-color var(--mt-duration) var(--mt-ease-out),
+		box-shadow var(--mt-duration) var(--mt-ease-out),
+		transform var(--mt-duration) var(--mt-ease-out);
+
+	&:hover {
+		border-color: var(--mt-navy-200);
+		box-shadow: var(--mt-shadow);
+		color: var(--mt-color-text);
+		transform: translateY(-2px);
+
+		.c-related-link__icon {
+			background: var(--mt-navy-800);
+			color: var(--mt-gold-500);
+		}
+
+		.c-related-link__arrow {
+			color: var(--mt-color-link);
+			transform: translateX(3px);
+		}
+	}
+}
+
+.c-related-link__icon {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: var(--mt-radius);
+	background: var(--mt-color-icon-bg);
+	color: var(--mt-color-icon);
+	transition:
+		background-color var(--mt-duration) var(--mt-ease-out),
+		color var(--mt-duration) var(--mt-ease-out);
+}
+
+.c-related-link__text {
+	display: grid;
+	flex: 1;
+	gap: 0.125rem;
+	min-width: 0;
+}
+
+.c-related-link__title {
+	font-weight: var(--mt-fw-semibold);
+	color: var(--mt-color-heading);
+}
+
+.c-related-link__meta {
+	font-size: var(--mt-fs-sm);
+	color: var(--mt-color-text-muted);
+}
+
+.c-related-link__arrow {
+	color: var(--mt-neutral-400);
+	transition:
+		color var(--mt-duration) var(--mt-ease-out),
+		transform var(--mt-duration) var(--mt-ease-out);
+}
+
+.c-explore__title {
+	margin: 0 0 var(--mt-space-lg);
+}

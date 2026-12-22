@@ -1,0 +1,9 @@
+{
+  "extends": "@wordpress/stylelint-config/scss",
+  "rules": {
+    "selector-class-pattern": [
+      "^(screen-reader-text|no-js|js|[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?)$",
+      { "message": "Use BEM with layer prefixes: c-block__element--modifier" }
+    ]
+  }
+}

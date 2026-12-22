@@ -1,0 +1,38 @@
+// Chips: compact labels (components, departments) + plain list reset.
+@use "../tools/mixins" as *;
+
+.c-chips {
+	@include reset-list;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mt-space-xs);
+
+	li {
+		padding: 0.4375rem 0.875rem;
+		border: 1px solid var(--mt-color-border);
+		border-radius: var(--mt-radius-pill);
+		background: var(--mt-color-surface);
+		font-size: var(--mt-fs-sm);
+		font-weight: var(--mt-fw-medium);
+		color: var(--mt-color-heading);
+	}
+}
+
+.c-chips--small li {
+	padding: 0.25rem 0.625rem;
+	background: var(--mt-color-bg-subtle);
+	font-size: var(--mt-fs-xs);
+}
+
+// List of cards: each item stretches its card to equal height.
+.c-plain-list {
+	@include reset-list;
+
+	> li {
+		display: flex;
+
+		> * {
+			flex: 1;
+		}
+	}
+}

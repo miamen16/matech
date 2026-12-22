@@ -1,0 +1,277 @@
+// MATECH content blocks (matech-core). Loaded only on pages that contain a
+// MATECH block, and in the editor. Shared components (cards, statistics,
+// buttons, section headings, CTA band) already live in main.css; this file
+// adds the hero and the block-specific layouts.
+@use "tools/mixins" as *;
+@use "pages/home/hero";
+@use "pages/home/solutions";
+@use "pages/home/capabilities";
+@use "pages/internal/about";
+@use "pages/internal/solutions" as internal-solutions;
+@use "pages/internal/partners";
+@use "pages/internal/vendors";
+@use "pages/internal/projects";
+@use "pages/internal/contact";
+@use "pages/internal/catalog";
+
+// ── Section ───────────────────────────────────────────────────────────────
+.c-block-section--flush {
+	padding-block: 0;
+}
+
+.c-block-section--flush + .c-block-section--flush {
+	padding-block-start: var(--mt-space-2xl);
+}
+
+.c-block-section__body {
+	display: flow-root;
+
+	> * + * {
+		margin-block-start: var(--mt-space-xl);
+	}
+
+	// Comfortable reading width for plain text only (not grids/components).
+	> :where(p:not([class]), ul:not([class]), ol:not([class]), .wp-block-list) {
+		max-width: 72ch;
+	}
+}
+
+// Optional background photo behind a (navy) section.
+.c-block-section--has-image {
+	isolation: isolate;
+	overflow: hidden;
+}
+
+.c-block-section__bg {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+
+	&::after {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(165deg, rgb(7 20 46 / 92%), rgb(11 31 69 / 82%));
+		content: "";
+	}
+}
+
+.c-block-section__bg-image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+// ── Hero ──────────────────────────────────────────────────────────────────
+.c-block-hero--text-only .c-home-hero__inner {
+	grid-template-columns: minmax(0, 1fr);
+	max-width: 52rem;
+}
+
+// Hero without a statistics strip still needs bottom breathing room.
+.c-block-hero:not(:has(.c-home-hero__stats)) {
+	padding-block-end: clamp(3rem, 1.5rem + 5vw, 6rem);
+}
+
+// ── Card grid ─────────────────────────────────────────────────────────────
+.c-block-cards--numbered {
+	counter-reset: matech-card;
+
+	> .c-card {
+		counter-increment: matech-card;
+	}
+
+	.c-card__body::before {
+		display: block;
+		margin-block-end: var(--mt-space-sm);
+		color: var(--mt-color-text-muted);
+		font-family: var(--mt-font-mono, ui-monospace, monospace);
+		font-size: var(--mt-fs-xs);
+		letter-spacing: 0.08em;
+		content: counter(matech-card, decimal-leading-zero);
+	}
+}
+
+// ── Statistics ────────────────────────────────────────────────────────────
+.c-block-stats {
+	row-gap: var(--mt-space-xl);
+}
+
+// ── Image & text ──────────────────────────────────────────────────────────
+.c-media-text__body > * + * {
+	margin-block-start: var(--mt-space-md);
+}
+
+.c-media-text__body > .wp-block-buttons {
+	margin-block-start: var(--mt-space-xl);
+}
+
+.c-media-text__media {
+	overflow: hidden;
+	border-radius: var(--mt-radius-lg);
+	box-shadow: var(--mt-shadow-lg);
+}
+
+.c-media-text__image {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+
+.c-media-text--no-image {
+	grid-template-columns: minmax(0, 1fr);
+	max-width: 52rem;
+}
+
+@include mq(lg) {
+
+	.c-media-text--image-left .c-media-text__media {
+		order: -1;
+	}
+}
+
+// ── Editor only (placeholders inside the canvas) ──────────────────────────
+.c-block-hero__placeholder {
+	display: grid;
+	place-items: center;
+	min-height: 18rem;
+	border: 1px dashed rgb(255 255 255 / 30%);
+	border-radius: var(--mt-radius-lg);
+	color: rgb(255 255 255 / 70%);
+	font-size: var(--mt-fs-sm);
+}
+
+.c-block-hero__add {
+	padding-block: var(--mt-space-md);
+}
+
+// ── Block pages (page.php) ────────────────────────────────────────────────
+// Full-width MATECH sections render as they are; any other block placed
+// directly on the page gets the normal content width and spacing.
+.c-block-page > :not(.l-section, .c-home-hero, .c-page-hero, .c-subnav, .c-cta) {
+	max-width: var(--mt-container);
+	margin-inline: auto;
+	padding-inline: var(--mt-gutter);
+	box-sizing: content-box;
+}
+
+.c-block-page > :not(.l-section, .c-home-hero, .c-page-hero, .c-subnav, .c-cta):first-child {
+	margin-block-start: var(--mt-section);
+}
+
+.c-block-page > :not(.l-section, .c-home-hero, .c-page-hero, .c-subnav, .c-cta):last-child {
+	margin-block-end: var(--mt-section);
+}
+
+// ── Solution domains ──────────────────────────────────────────────────────
+.c-solutions-grid--no-intro {
+
+	@include mq(lg) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+// ── Projects ──────────────────────────────────────────────────────────────
+.c-home-projects__grid--single {
+
+	@include mq(lg) {
+		grid-template-columns: minmax(0, 1fr);
+		max-width: 52rem;
+	}
+}
+
+// ── Image & text with the team card ───────────────────────────────────────
+// Without an introduction the text follows the title closely; with one,
+// the heading keeps the usual section-heading spacing.
+.c-media-text__content > .c-section-heading:not(:has(.c-section-heading__intro)) {
+	margin-block-end: var(--mt-space-lg);
+}
+
+.c-media-text__body > :first-child {
+	margin-block-start: 0;
+}
+
+// ── Editor: message for a dynamic block with nothing to show ──────────────
+.matech-block-empty {
+	padding: var(--mt-space-lg);
+	border: 1px dashed var(--mt-color-border-strong);
+	border-radius: var(--mt-radius);
+	color: var(--mt-color-text-muted);
+	font-size: var(--mt-fs-sm);
+	text-align: center;
+
+	p {
+		margin: 0;
+	}
+}
+
+// ── Card grid: single info card ───────────────────────────────────────────
+.c-block-cards--single {
+	display: block;
+}
+
+// ── Two columns inside a section (core Columns block) ─────────────────────
+.c-block-section__body > .wp-block-columns {
+	display: grid;
+	gap: var(--mt-space-2xl);
+	// Core sets "align-items: normal !important" on columns.
+	align-items: center !important;
+	margin-block-end: 0;
+
+	@include mq(lg) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--mt-space-3xl);
+	}
+}
+
+// Eyebrow + heading (+ plain intro paragraph) in a column reads like the
+// theme's section heading.
+.c-block-section__body .wp-block-column > .wp-block-heading {
+	margin-block: 0 var(--mt-space-2xl);
+
+	@include mq(lg) {
+		margin-block-end: var(--mt-space-3xl);
+	}
+}
+
+.c-block-section__body .wp-block-column > .wp-block-heading:has(+ p:not([class*="is-style-"])) {
+	margin-block-end: 0;
+}
+
+.c-block-section__body .wp-block-column > .wp-block-heading + p:not([class*="is-style-"]) {
+	max-width: 42rem;
+	margin-block: var(--mt-space-md) var(--mt-space-2xl);
+	font-size: var(--mt-fs-lead);
+	line-height: 1.6;
+	color: var(--mt-color-text-muted);
+
+	@include mq(lg) {
+		margin-block-end: var(--mt-space-3xl);
+	}
+}
+
+// Core List block, "Checklist" style (check icons like the theme checklist).
+.wp-block-list.is-style-matech-checklist {
+	display: grid;
+	gap: var(--mt-space-sm);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		position: relative;
+		padding-inline-start: 1.75rem;
+
+		&::before {
+			position: absolute;
+			inset-block-start: 0.2em;
+			inset-inline-start: 0;
+			width: 1.125rem;
+			height: 1.125rem;
+			background: var(--mt-color-success, #1a7f4b);
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+			content: "";
+		}
+	}
+}

@@ -1,0 +1,45 @@
+// Spacing primitives. Prefer these over one-off margins.
+//   .l-stack    vertical rhythm between children (gap via --stack-gap)
+//   .l-cluster  wrapping horizontal group (buttons, badges, meta)
+//   .l-split    two columns ≥ lg (text | media), stacked below
+@use "../tools/mixins" as *;
+
+.l-stack {
+	display: flex;
+	flex-direction: column;
+	gap: var(--stack-gap, var(--mt-space-md));
+}
+
+.l-stack--xs {
+	--stack-gap: var(--mt-space-xs);
+}
+
+.l-stack--lg {
+	--stack-gap: var(--mt-space-lg);
+}
+
+.l-stack--xl {
+	--stack-gap: var(--mt-space-2xl);
+}
+
+.l-cluster {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--cluster-gap, var(--mt-space-sm));
+}
+
+.l-split {
+	display: grid;
+	gap: var(--mt-space-2xl);
+	align-items: center;
+
+	@include mq(lg) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--mt-space-3xl);
+	}
+}
+
+.l-split--start {
+	align-items: start;
+}

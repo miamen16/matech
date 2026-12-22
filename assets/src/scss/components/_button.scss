@@ -1,0 +1,246 @@
+// Buttons
+// ----------------------------------------------------------------------------
+// Variants
+//   accent     Gold. THE conversion action (Request a Quote). One per view.
+//   primary    Navy. Main action when gold is already used.
+//   secondary  Blue. Supporting action on light backgrounds.
+//   outline    Border only. Adapts to dark sections via tokens.
+//   light      White fill, for use on navy backgrounds.
+//   link       Text + arrow, for "Learn more" style links.
+// Sizes: small | (medium) | large.  Modifiers: --block, --icon, .is-loading
+// ----------------------------------------------------------------------------
+@use "../tools/mixins" as *;
+
+.c-button {
+	--btn-bg: transparent;
+	--btn-fg: var(--mt-color-heading);
+	--btn-border: transparent;
+	--btn-bg-hover: var(--btn-bg);
+	--btn-fg-hover: var(--btn-fg);
+	--btn-border-hover: var(--btn-border);
+	--btn-shadow-hover: none;
+
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.625rem;
+	min-height: 3rem;
+	padding: 0.75rem 1.5rem;
+	overflow: hidden;
+	isolation: isolate;
+	border: 1.5px solid var(--btn-border);
+	border-radius: var(--mt-radius);
+	background: var(--btn-bg);
+	color: var(--btn-fg);
+	font-family: inherit;
+	font-size: 0.9375rem;
+	font-weight: var(--mt-fw-semibold);
+	line-height: 1.2;
+	letter-spacing: 0.005em;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	user-select: none;
+	transition:
+		background-color var(--mt-duration) var(--mt-ease-out),
+		border-color var(--mt-duration) var(--mt-ease-out),
+		color var(--mt-duration) var(--mt-ease-out),
+		box-shadow var(--mt-duration) var(--mt-ease-out),
+		transform var(--mt-duration) var(--mt-ease-out);
+
+	.c-icon {
+		width: 1.125em;
+		height: 1.125em;
+		transition: transform var(--mt-duration) var(--mt-ease-out);
+	}
+
+	&:hover {
+		border-color: var(--btn-border-hover);
+		background: var(--btn-bg-hover);
+		color: var(--btn-fg-hover);
+		box-shadow: var(--btn-shadow-hover);
+		transform: translateY(-1px);
+
+		.c-icon--arrow-right {
+			transform: translateX(3px);
+		}
+	}
+
+	&:active {
+		box-shadow: none;
+		transform: translateY(0);
+	}
+
+	&:disabled,
+	&[aria-disabled="true"] {
+		cursor: not-allowed;
+		opacity: 0.55;
+		transform: none;
+	}
+}
+
+[dir="rtl"] .c-button:hover .c-icon--arrow-right {
+	transform: scaleX(-1) translateX(3px);
+}
+
+// Light sheen that sweeps across filled buttons on hover.
+.c-button--accent,
+.c-button--primary {
+
+	&::after {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 28%) 50%, transparent 65%);
+		transform: translateX(-120%);
+		content: "";
+	}
+
+	&:hover::after {
+		transform: translateX(120%);
+		transition: transform var(--mt-duration-slower) var(--mt-ease-out);
+	}
+}
+
+.c-button--accent {
+	--btn-bg: var(--mt-gold-500);
+	--btn-fg: var(--mt-navy-900);
+	--btn-bg-hover: var(--mt-gold-400);
+	--btn-shadow-hover: var(--mt-shadow-accent);
+}
+
+.c-button--primary {
+	--btn-bg: var(--mt-navy-800);
+	--btn-fg: var(--mt-white);
+	--btn-bg-hover: var(--mt-navy-700);
+	--btn-shadow-hover: var(--mt-shadow);
+}
+
+.c-button--secondary {
+	--btn-bg: var(--mt-navy-600);
+	--btn-fg: var(--mt-white);
+	--btn-bg-hover: var(--mt-navy-500);
+	--btn-shadow-hover: var(--mt-shadow);
+}
+
+.c-button--outline {
+	--btn-fg: var(--mt-color-heading);
+	--btn-border: var(--mt-color-border-strong);
+	--btn-border-hover: var(--mt-color-heading);
+	--btn-bg-hover: var(--mt-color-bg-subtle);
+}
+
+.c-button--light {
+	--btn-bg: var(--mt-white);
+	--btn-fg: var(--mt-navy-900);
+	--btn-bg-hover: var(--mt-navy-50);
+	--btn-shadow-hover: var(--mt-shadow-lg);
+}
+
+.c-button--link {
+	--btn-fg: var(--mt-color-link);
+	--btn-fg-hover: var(--mt-color-link-hover);
+
+	min-height: 0;
+	padding: 0.25rem 0;
+	overflow: visible;
+	border: 0;
+	border-radius: 0;
+
+	.c-button__label {
+		background: linear-gradient(currentcolor, currentcolor) no-repeat 0 100% / 0% 1px;
+		transition: background-size var(--mt-duration) var(--mt-ease-out);
+	}
+
+	&:hover {
+		transform: none;
+
+		.c-button__label {
+			background-size: 100% 1px;
+		}
+	}
+}
+
+// Sizes
+.c-button--small {
+	gap: 0.5rem;
+	min-height: 2.5rem;
+	padding: 0.5rem 1rem;
+	font-size: var(--mt-fs-sm);
+}
+
+.c-button--large {
+	min-height: 3.5rem;
+	padding: 1rem 2rem;
+	font-size: 1.0625rem;
+}
+
+.c-button--block {
+	width: 100%;
+}
+
+.c-button--icon {
+	width: 3rem;
+	padding: 0;
+
+	&.c-button--small {
+		width: 2.5rem;
+	}
+}
+
+// Loading state (forms): label hidden, spinner shown, width preserved.
+.c-button.is-loading {
+	color: transparent;
+	pointer-events: none;
+
+	&::before {
+		position: absolute;
+		inset: 0;
+		width: 1.125rem;
+		height: 1.125rem;
+		margin: auto;
+		border: 2px solid var(--btn-fg);
+		border-inline-end-color: transparent;
+		border-radius: 50%;
+		animation: mt-spin 0.7s linear infinite;
+		content: "";
+	}
+}
+
+@keyframes mt-spin {
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+// Core Button block rendered with the theme classes (inc/blocks.php):
+// win over WordPress's generic .wp-element-button styles.
+.wp-block-button__link.c-button {
+	padding: 0.75rem 1.5rem;
+	border: 1.5px solid var(--btn-border);
+	border-radius: var(--mt-radius);
+	background: var(--btn-bg);
+	color: var(--btn-fg);
+	font-size: 0.9375rem;
+	line-height: 1.2;
+
+	&:hover {
+		border-color: var(--btn-border-hover);
+		background: var(--btn-bg-hover);
+		color: var(--btn-fg-hover);
+	}
+
+	&.c-button--link {
+		padding: 0.25rem 0;
+		border: 0;
+		background: none;
+	}
+}
+
+.wp-block-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mt-space-sm);
+}

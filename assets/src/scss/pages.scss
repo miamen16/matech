@@ -1,0 +1,8 @@
+// Internal pages stylesheet (About, Solutions, domains, System Integration,
+// Products, Partners, Projects, Contact). Enqueued by inc/pages.php.
+@use "pages/internal/about";
+@use "pages/internal/solutions";
+@use "pages/internal/partners";
+@use "pages/internal/projects";
+@use "pages/internal/contact";
+@use "pages/internal/catalog";

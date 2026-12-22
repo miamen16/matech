@@ -1,0 +1,38 @@
+// Empty state + search form.
+
+.c-empty-state {
+	max-width: 42rem;
+	margin-inline: auto;
+	padding: var(--mt-space-3xl) var(--mt-space-lg);
+	border: 1px dashed var(--mt-color-border-strong);
+	border-radius: var(--mt-radius-lg);
+	background: var(--mt-color-bg-subtle);
+	text-align: center;
+}
+
+.c-empty-state__title {
+	font-size: var(--mt-fs-h3);
+}
+
+.c-empty-state__text {
+	color: var(--mt-color-text-muted);
+}
+
+.c-empty-state__search {
+	max-width: 30rem;
+	margin: var(--mt-space-lg) auto;
+}
+
+.c-search-form {
+	display: flex;
+	gap: var(--mt-space-xs);
+	max-width: 36rem;
+}
+
+.c-search-form__field {
+	flex: 1;
+}
+
+.c-search-form__submit {
+	flex-shrink: 0;
+}

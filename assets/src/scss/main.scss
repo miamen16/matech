@@ -1,0 +1,61 @@
+// Front-end stylesheet. Layers load in ITCSS order: generic → specific.
+// Rules and usage: see DESIGN-SYSTEM.md in the theme root.
+// Naming: BEM with layer prefixes
+//   l-  layout      (l-container, l-grid, l-section, l-stack)
+//   c-  component   (c-button, c-card__title, c-nav__item--mega)
+//   t-  typography  (t-display, t-lead, t-eyebrow)
+//   u-  utility     (u-bg-grid, u-hover-lift)
+//   is- / has-      state set by JS (is-open, is-revealed)
+//   data-*          JavaScript hooks only, never styled directly
+
+// 1. Settings (tokens → CSS custom properties)
+@use "settings/tokens";
+
+// 2. Base
+@use "base/reset";
+@use "base/typography";
+@use "base/forms";
+@use "base/media";
+
+// 3. Layout
+@use "layout/container";
+@use "layout/grid";
+@use "layout/flow";
+@use "layout/section";
+@use "layout/header";
+@use "layout/footer";
+
+// 4. Components
+@use "components/icon";
+@use "components/skip-link";
+@use "components/button";
+@use "components/badge";
+@use "components/nav";
+@use "components/social";
+@use "components/page-hero";
+@use "components/breadcrumbs";
+@use "components/section-heading";
+@use "components/card";
+@use "components/stat";
+@use "components/checklist";
+@use "components/statement";
+@use "components/team-card";
+@use "components/sector";
+@use "components/project-feature";
+@use "components/visual-panel";
+@use "components/related";
+@use "components/chips";
+@use "components/rack-range";
+@use "components/accordion";
+@use "components/logo-grid";
+@use "components/tech-pattern";
+@use "components/cta";
+@use "components/product-card";
+@use "components/pagination";
+@use "components/empty-state";
+@use "components/entry-content";
+
+// 5. Utilities (last on purpose)
+@use "utilities/backgrounds";
+@use "utilities/motion";
+@use "utilities/utilities";

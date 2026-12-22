@@ -1,0 +1,131 @@
+// Partners directory.
+@use "../../tools/mixins" as *;
+
+.c-partner-grid {
+	@include reset-list;
+	display: grid;
+	gap: var(--mt-grid-gap);
+
+	@include mq(sm) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@include mq(lg) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.c-partner {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	scroll-margin-top: calc(var(--mt-header-h) + var(--mt-admin-bar) + 1.5rem);
+	border: 1px solid var(--mt-color-border);
+	border-radius: var(--mt-radius-lg);
+	background: var(--mt-white);
+	transition:
+		border-color var(--mt-duration) var(--mt-ease-out),
+		box-shadow var(--mt-duration) var(--mt-ease-out);
+
+	&:hover {
+		border-color: var(--mt-navy-200);
+		box-shadow: var(--mt-shadow);
+	}
+
+	// Highlight the partner reached via /partners/#slug.
+	&:target {
+		border-color: var(--mt-gold-500);
+		box-shadow: 0 0 0 3px rgb(242 194 0 / 35%), var(--mt-shadow);
+	}
+}
+
+.c-partner__logo {
+	display: grid;
+	place-items: center;
+	height: 7.5rem;
+	padding: var(--mt-space-lg);
+	border-block-end: 1px solid var(--mt-color-border);
+	background:
+		radial-gradient(circle at 50% 120%, rgb(43 108 196 / 8%), transparent 60%),
+		var(--mt-navy-50);
+}
+
+// Logo files with a white (non-transparent) background blend into the
+// tinted logo area instead of showing a white box.
+.c-partner__image {
+	width: auto;
+	max-height: 4rem;
+	object-fit: contain;
+	mix-blend-mode: multiply;
+}
+
+.c-partner__monogram {
+	display: grid;
+	place-items: center;
+	width: 4rem;
+	height: 4rem;
+	border: 1px solid var(--mt-navy-200);
+	border-radius: 50%;
+	background: var(--mt-white);
+	box-shadow: 0 0 0 8px rgb(43 108 196 / 6%);
+	font-family: var(--mt-font-mono);
+	font-size: 1.125rem;
+	font-weight: var(--mt-fw-bold);
+	letter-spacing: 0.04em;
+	color: var(--mt-navy-800);
+	transition:
+		background-color var(--mt-duration) var(--mt-ease-out),
+		color var(--mt-duration) var(--mt-ease-out);
+
+	.c-partner:hover & {
+		border-color: var(--mt-navy-800);
+		background: var(--mt-navy-800);
+		color: var(--mt-gold-500);
+	}
+}
+
+.c-partner__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--mt-space-xs);
+	padding: var(--mt-space-lg);
+}
+
+.c-partner__industry {
+	margin: 0;
+	font-size: var(--mt-fs-eyebrow);
+	font-weight: var(--mt-fw-bold);
+	letter-spacing: var(--mt-ls-eyebrow);
+	text-transform: uppercase;
+	color: var(--mt-color-eyebrow);
+}
+
+.c-partner__name {
+	margin: 0;
+	font-size: var(--mt-fs-h4);
+}
+
+.c-partner__text {
+	margin: 0;
+	font-size: var(--mt-fs-sm);
+	color: var(--mt-color-text-muted);
+}
+
+.c-partner__country {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	margin: var(--mt-space-2xs) 0 0;
+	font-size: var(--mt-fs-eyebrow);
+	font-weight: var(--mt-fw-bold);
+	letter-spacing: var(--mt-ls-eyebrow);
+	text-transform: uppercase;
+	color: var(--mt-color-heading);
+
+	.c-icon {
+		width: 0.9375rem;
+		height: 0.9375rem;
+		color: var(--mt-color-icon);
+	}
+}

@@ -1,0 +1,80 @@
+// Logo grid for partners and clients. Logos sit greyscale and gain colour
+// on hover; items without a logo show the name as text.
+@use "../tools/mixins" as *;
+
+.c-logo-grid {
+	@include reset-list;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));
+	gap: var(--mt-space-md);
+}
+
+.c-logo-grid__item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--mt-space-2xs);
+	min-height: 6.5rem;
+	padding: var(--mt-space-lg) var(--mt-space-md);
+	border: 1px solid var(--mt-color-border);
+	border-radius: var(--mt-radius);
+	background: var(--mt-color-surface);
+	text-align: center;
+	transition:
+		border-color var(--mt-duration) var(--mt-ease-out),
+		box-shadow var(--mt-duration) var(--mt-ease-out);
+
+	&:hover {
+		border-color: var(--mt-navy-200);
+		box-shadow: var(--mt-shadow-sm);
+	}
+}
+
+.c-logo-grid--compact {
+	gap: var(--mt-space-xs);
+
+	.c-logo-grid__item {
+		min-height: 4.5rem;
+		border-color: transparent;
+		background: transparent;
+
+		&:hover {
+			box-shadow: none;
+		}
+	}
+}
+
+.c-logo-grid__link {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-decoration: none;
+}
+
+.c-logo-grid__logo {
+	width: auto;
+	max-height: 3.25rem;
+	object-fit: contain;
+	filter: grayscale(1);
+	opacity: 0.7;
+	transition:
+		filter var(--mt-duration) var(--mt-ease-out),
+		opacity var(--mt-duration) var(--mt-ease-out);
+
+	.c-logo-grid__item:hover & {
+		filter: none;
+		opacity: 1;
+	}
+}
+
+.c-logo-grid__name {
+	font-weight: var(--mt-fw-bold);
+	letter-spacing: var(--mt-ls-snug);
+	color: var(--mt-color-heading);
+}
+
+.c-logo-grid__note {
+	font-size: var(--mt-fs-xs);
+	color: var(--mt-color-text-muted);
+}

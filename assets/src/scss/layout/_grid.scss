@@ -1,0 +1,40 @@
+// Responsive grids. One column on mobile; columns added as space allows.
+//   .l-grid--2 / --3 / --4  fixed column counts at breakpoints
+//   .l-grid--auto           as many ≥ 16rem columns as fit (card walls)
+@use "../tools/mixins" as *;
+
+.l-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--mt-grid-gap);
+}
+
+.l-grid--2 {
+	@include mq(md) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.l-grid--3 {
+	@include mq(md) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@include mq(lg) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.l-grid--4 {
+	@include mq(sm) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@include mq(lg) {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.l-grid--auto {
+	grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+}

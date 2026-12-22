@@ -1,0 +1,60 @@
+// Block editor styles (loaded via add_editor_style).
+// WordPress scopes these rules to .editor-styles-wrapper automatically,
+// and rewrites `body` / `:root` to that wrapper.
+@use "settings/tokens";
+@use "base/typography";
+@use "components/icon";
+@use "components/button";
+@use "tools/mixins" as *;
+
+body {
+	@include prose;
+}
+
+// Core Button block styles in the editor canvas (the front end gets the
+// theme classes from PHP; see inc/blocks.php). Same variables as .c-button.
+.wp-block-button .wp-block-button__link {
+	--btn-bg: var(--mt-navy-800);
+	--btn-fg: var(--mt-white);
+	--btn-border: transparent;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 3rem;
+	padding: 0.75rem 1.5rem;
+	border: 1.5px solid var(--btn-border);
+	border-radius: var(--mt-radius);
+	background: var(--btn-bg);
+	color: var(--btn-fg);
+	font-size: 0.9375rem;
+	font-weight: var(--mt-fw-semibold);
+	line-height: 1.2;
+	text-decoration: none;
+}
+
+.wp-block-button.is-style-matech-accent .wp-block-button__link {
+	--btn-bg: var(--mt-gold-500);
+	--btn-fg: var(--mt-navy-900);
+}
+
+.wp-block-button.is-style-matech-outline .wp-block-button__link,
+.wp-block-button.is-style-outline .wp-block-button__link {
+	--btn-bg: transparent;
+	--btn-fg: var(--mt-color-heading);
+	--btn-border: var(--mt-color-border-strong);
+}
+
+.wp-block-button.is-style-matech-light .wp-block-button__link {
+	--btn-bg: var(--mt-white);
+	--btn-fg: var(--mt-navy-900);
+}
+
+.wp-block-button.is-style-matech-link .wp-block-button__link {
+	--btn-bg: transparent;
+	--btn-fg: var(--mt-color-link);
+
+	min-height: 0;
+	padding: 0.25rem 0;
+	border: 0;
+}

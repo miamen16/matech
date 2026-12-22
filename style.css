@@ -1,0 +1,18 @@
+/*
+Theme Name:        MATECH Communication
+Theme URI:         https://www.matechmea.com
+Description:       Custom corporate theme for MATECH Communication LLC — structured cabling, fiber optics and digital infrastructure. Content types, settings and forms are provided by the companion plugin "matech-core".
+Version:           1.0.0
+Requires at least: 6.6
+Tested up to:      7.1
+Requires PHP:      8.1
+Author:            MATECH Communication LLC
+License:           Proprietary
+Text Domain:       matech
+Tags:              custom-logo, custom-menu, editor-style, featured-images, translation-ready, rtl-language-support, wide-blocks
+*/
+
+/*
+ * This file holds the theme header only.
+ * Styles are written in assets/src/scss and compiled to build/main.css (npm run build).
+ */

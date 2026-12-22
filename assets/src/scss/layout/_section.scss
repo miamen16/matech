@@ -1,0 +1,43 @@
+// Page sections: vertical rhythm + background variants.
+//   Size:        .l-section--sm | (default) | --lg | --tight
+//   Background:  --subtle (navy-50) | --dark (navy-900) | --deep (navy-950)
+// Dark variants re-map tokens, so components inside adapt automatically.
+@use "../tools/mixins" as *;
+
+.l-section {
+	position: relative;
+	padding-block: var(--mt-section);
+}
+
+.l-section--sm {
+	padding-block: var(--mt-section-sm);
+}
+
+.l-section--lg {
+	padding-block: var(--mt-section-lg);
+}
+
+.l-section--tight {
+	padding-block: var(--mt-space-xl);
+}
+
+.l-section--subtle,
+.l-section--surface {
+	background: var(--mt-navy-50);
+}
+
+.l-section--dark {
+	@include on-dark;
+	background: var(--mt-navy-900);
+}
+
+.l-section--deep {
+	@include on-dark;
+	background: var(--mt-navy-950);
+}
+
+// Consecutive sections with the same background share one gap.
+.l-section--subtle + .l-section--subtle,
+.l-section--dark + .l-section--dark {
+	padding-block-start: 0;
+}

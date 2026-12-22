@@ -1,0 +1,78 @@
+// "Request a Quote" band (dark context): a rounded navy panel with
+// glow + fiber pattern, inset within the page container.
+@use "../tools/mixins" as *;
+
+.c-cta {
+	padding-block: var(--mt-section-sm);
+}
+
+.c-cta__panel {
+	@include on-dark;
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+	padding: clamp(2rem, 1rem + 4vw, 4rem);
+	border-radius: var(--mt-radius-xl);
+	background: linear-gradient(135deg, var(--mt-navy-950) 0%, var(--mt-navy-800) 100%);
+	box-shadow: var(--mt-shadow-xl);
+
+	.c-tech-pattern {
+		inset-inline-start: 30%;
+		width: 70%;
+		opacity: 0.45;
+	}
+}
+
+.c-cta__inner {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	gap: var(--mt-space-xl);
+
+	// Side by side only when there is room for the text column.
+	@include mq(lg) {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+}
+
+.c-cta__content {
+	max-width: 40rem;
+}
+
+.c-cta__eyebrow {
+	margin: 0 0 var(--mt-space-sm);
+	font-size: var(--mt-fs-eyebrow);
+	font-weight: var(--mt-fw-bold);
+	letter-spacing: var(--mt-ls-eyebrow);
+	text-transform: uppercase;
+	color: var(--mt-color-eyebrow);
+}
+
+.c-cta__title {
+	margin: 0 0 var(--mt-space-sm);
+	font-size: var(--mt-fs-h2);
+	line-height: var(--mt-lh-heading);
+	letter-spacing: var(--mt-ls-heading);
+	color: var(--mt-color-heading);
+}
+
+.c-cta__text {
+	margin: 0;
+	font-size: var(--mt-fs-lead);
+	color: var(--mt-color-text);
+}
+
+.c-cta__action {
+	display: flex;
+	flex-shrink: 0;
+	flex-wrap: wrap;
+	gap: var(--mt-space-sm);
+}
+
+// After a white section the section's own bottom padding is enough.
+.l-section:not(.l-section--subtle, .l-section--surface, .l-section--dark, .l-section--deep) + .c-cta {
+	padding-block-start: 0;
+}

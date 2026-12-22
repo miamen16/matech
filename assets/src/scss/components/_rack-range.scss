@@ -1,0 +1,35 @@
+// "6U ━━━ 42U" range visual (racks & cabinets).
+
+.c-rack-range {
+	display: flex;
+	align-items: center;
+	gap: var(--mt-space-sm);
+	margin-block: var(--mt-space-lg);
+	padding: var(--mt-space-md);
+	border: 1px dashed var(--mt-color-border-strong);
+	border-radius: var(--mt-radius);
+}
+
+.c-rack-range__end {
+	padding: 0.25rem 0.5rem;
+	border-radius: var(--mt-radius-xs);
+	background: rgb(242 194 0 / 16%);
+	font-family: var(--mt-font-mono);
+	font-size: var(--mt-fs-sm);
+	font-weight: var(--mt-fw-bold);
+	color: var(--mt-color-heading);
+}
+
+.l-section--deep .c-rack-range__end {
+	color: var(--mt-gold-400);
+}
+
+.c-rack-range__track {
+	position: relative;
+	flex: 1;
+	height: 0.5rem;
+	border-radius: var(--mt-radius-pill);
+	background:
+		repeating-linear-gradient(90deg, transparent 0 calc(100% / 12 - 2px), rgb(6 15 36 / 55%) calc(100% / 12 - 2px) calc(100% / 12)),
+		linear-gradient(90deg, var(--mt-navy-500), var(--mt-gold-500));
+}

@@ -1,0 +1,176 @@
+// Vendors (Vendors block): the brands MATECH supplies. Separate from the
+// partner directory (.c-partner) and the client logos (.c-client-logos).
+@use "../../tools/mixins" as *;
+
+// Cards: an incomplete last row is centred.
+.c-vendor-grid {
+	--vendor-cols: 1;
+	@include reset-list;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--mt-grid-gap);
+
+	@include mq(sm) {
+		--vendor-cols: 2;
+	}
+
+	@include mq(lg) {
+		--vendor-cols: 3;
+	}
+
+	@include mq(xl) {
+		--vendor-cols: 4;
+	}
+
+	> .c-vendor {
+		flex: 0 0 calc((100% - (var(--vendor-cols) - 1) * var(--mt-grid-gap)) / var(--vendor-cols));
+		min-width: 0;
+	}
+}
+
+.c-vendor {
+	// Cards stay light inside dark sections.
+	--mt-color-heading: var(--mt-navy-800);
+	--mt-color-text: var(--mt-neutral-900);
+	--mt-color-text-muted: var(--mt-neutral-600);
+	--mt-color-link: var(--mt-navy-600);
+	--mt-color-link-hover: var(--mt-navy-800);
+	--mt-color-border: var(--mt-neutral-200);
+	--mt-color-eyebrow: var(--mt-navy-600);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	scroll-margin-top: calc(var(--mt-header-h) + var(--mt-admin-bar) + 1.5rem);
+	border: 1px solid var(--mt-color-border);
+	border-radius: var(--mt-radius-lg);
+	background: var(--mt-white);
+	color: var(--mt-color-text);
+	transition:
+		border-color var(--mt-duration) var(--mt-ease-out),
+		box-shadow var(--mt-duration) var(--mt-ease-out);
+
+	&:hover {
+		border-color: var(--mt-navy-200);
+		box-shadow: var(--mt-shadow);
+	}
+
+	&:target {
+		border-color: var(--mt-gold-500);
+		box-shadow: 0 0 0 3px rgb(242 194 0 / 35%), var(--mt-shadow);
+	}
+}
+
+// White logo area: logo files with a white background sit cleanly.
+.c-vendor__logo {
+	display: grid;
+	place-items: center;
+	height: 7rem;
+	padding: var(--mt-space-md) var(--mt-space-lg);
+	border-block-end: 1px solid var(--mt-color-border);
+	background: var(--mt-white);
+}
+
+.c-vendor__image {
+	width: auto;
+	max-width: 100%;
+	max-height: 4.25rem;
+	object-fit: contain;
+}
+
+.c-vendor__monogram {
+	display: grid;
+	place-items: center;
+	width: 3.75rem;
+	height: 3.75rem;
+	border: 1px solid var(--mt-navy-200);
+	border-radius: var(--mt-radius);
+	background: var(--mt-navy-50);
+	font-family: var(--mt-font-mono);
+	font-size: 1.0625rem;
+	font-weight: var(--mt-fw-bold);
+	letter-spacing: 0.04em;
+	color: var(--mt-navy-800);
+}
+
+.c-vendor__wordmark {
+	font-weight: var(--mt-fw-bold);
+	letter-spacing: var(--mt-ls-snug);
+	text-align: center;
+	color: var(--mt-color-heading);
+}
+
+.c-vendor__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--mt-space-xs);
+	padding: var(--mt-space-lg);
+}
+
+.c-vendor__industry {
+	margin: 0;
+	font-size: var(--mt-fs-eyebrow);
+	font-weight: var(--mt-fw-bold);
+	letter-spacing: var(--mt-ls-eyebrow);
+	text-transform: uppercase;
+	color: var(--mt-color-eyebrow);
+}
+
+.c-vendor__name {
+	margin: 0;
+	font-size: var(--mt-fs-h4);
+	color: var(--mt-color-heading);
+}
+
+.c-vendor__text {
+	margin: 0;
+	font-size: var(--mt-fs-sm);
+	line-height: 1.6;
+	color: var(--mt-color-text-muted);
+}
+
+.c-vendor__website {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	margin-block-start: auto;
+	padding-block-start: var(--mt-space-sm);
+	font-size: var(--mt-fs-sm);
+	font-weight: var(--mt-fw-semibold);
+	color: var(--mt-color-link);
+	text-decoration: none;
+
+	&:hover {
+		color: var(--mt-color-link-hover);
+		text-decoration: underline;
+	}
+
+	.c-icon {
+		width: 0.875rem;
+		height: 0.875rem;
+	}
+}
+
+// Logo wall variant.
+.c-vendor-grid--logos {
+	--vendor-cols: 2;
+	--mt-grid-gap: var(--mt-space-sm);
+
+	@include mq(sm) {
+		--vendor-cols: 3;
+	}
+
+	@include mq(lg) {
+		--vendor-cols: 4;
+	}
+
+	@include mq(xl) {
+		--vendor-cols: 7;
+	}
+
+	.c-vendor__logo {
+		height: 6rem;
+		border-block-end: 0;
+	}
+}

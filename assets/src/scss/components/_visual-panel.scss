@@ -1,0 +1,181 @@
+// Hero visual panel: icon in signal rings with orbiting labelled chips.
+@use "../tools/mixins" as *;
+
+.c-visual-panel {
+	position: relative;
+	aspect-ratio: 1;
+	overflow: hidden;
+	border: 1px solid var(--mt-color-border);
+	border-radius: var(--mt-radius-xl);
+	background:
+		radial-gradient(circle at 50% 45%, rgb(43 108 196 / 30%), transparent 60%),
+		rgb(255 255 255 / 3%);
+
+	.c-tech-pattern {
+		inset-inline-start: 0;
+		width: 100%;
+		opacity: 0.5;
+		mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 75%);
+	}
+}
+
+// Square via padding (percentages resolve against the panel width), which
+// stays round at every size, unlike aspect-ratio on an absolute element.
+.c-visual-panel__core {
+	position: absolute;
+	top: 45%;
+	left: 50%;
+	width: 34%;
+	height: 0;
+	padding-top: 34%;
+	transform: translate(-50%, -50%);
+}
+
+.c-visual-panel__ring {
+	position: absolute;
+	inset: 0;
+	border: 1px solid rgb(242 194 0 / 45%);
+	border-radius: 50%;
+	animation: mt-ring 3.2s var(--mt-ease-out) infinite;
+
+	&--outer {
+		inset: -45%;
+		border-color: rgb(255 255 255 / 10%);
+		border-style: dashed;
+		animation: mt-spin-slow 60s linear infinite;
+	}
+}
+
+@keyframes mt-ring {
+
+	0% {
+		opacity: 0.9;
+		transform: scale(0.9);
+	}
+
+	100% {
+		opacity: 0;
+		transform: scale(1.5);
+	}
+}
+
+@keyframes mt-spin-slow {
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.c-visual-panel__icon {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: linear-gradient(145deg, var(--mt-gold-400), var(--mt-gold-600));
+	box-shadow: 0 0 0 10px rgb(242 194 0 / 10%), var(--mt-shadow-xl);
+	color: var(--mt-navy-900);
+
+	.c-icon {
+		width: 46%;
+		height: 46%;
+	}
+}
+
+.c-visual-panel__chips {
+	@include reset-list;
+}
+
+.c-visual-panel__chip {
+	position: absolute;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	max-width: 42%;
+	padding: 0.3125rem 0.625rem;
+	border: 1px solid var(--mt-color-border-strong);
+	border-radius: var(--mt-radius-pill);
+	background: rgb(6 15 36 / 82%);
+	font-size: var(--mt-fs-xs);
+	font-weight: var(--mt-fw-semibold);
+	color: var(--mt-white);
+	backdrop-filter: blur(4px);
+	animation: mt-chip-float 6s var(--mt-ease-in-out) infinite alternate;
+
+	&--1 {
+		top: 9%;
+		left: 6%;
+	}
+
+	&--2 {
+		top: 15%;
+		right: 6%;
+		animation-delay: -2s;
+	}
+
+	&--3 {
+		top: 66%;
+		left: 4%;
+		animation-delay: -4s;
+	}
+
+	&--4 {
+		top: 63%;
+		right: 4%;
+		animation-delay: -1s;
+	}
+
+	&--5 {
+		bottom: 15%;
+		left: 6%;
+		animation-delay: -3s;
+	}
+
+	&--6 {
+		bottom: 10%;
+		right: 6%;
+		animation-delay: -5s;
+	}
+}
+
+.c-visual-panel__label {
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.c-visual-panel__dot {
+	flex-shrink: 0;
+	width: 0.4375rem;
+	height: 0.4375rem;
+	border-radius: 50%;
+	background: var(--mt-gold-500);
+}
+
+.c-visual-panel__caption {
+	position: absolute;
+	bottom: var(--mt-space-md);
+	left: 50%;
+	margin: 0;
+	transform: translateX(-50%);
+	font-family: var(--mt-font-mono);
+	font-size: var(--mt-fs-xs);
+	color: var(--mt-color-text-muted);
+	white-space: nowrap;
+}
+
+@keyframes mt-chip-float {
+
+	to {
+		transform: translateY(-8px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.c-visual-panel__ring,
+	.c-visual-panel__chip {
+		animation: none;
+	}
+}

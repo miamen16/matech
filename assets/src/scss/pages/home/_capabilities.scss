@@ -1,0 +1,110 @@
+// Capability panels (Card grid, "Capability" style): glass panels on navy.
+// Sections with the decorative pattern (Section block option).
+@use "../../tools/mixins" as *;
+
+.c-block-section--pattern {
+	overflow: hidden;
+}
+
+.c-block-section--pattern .c-block-section__inner {
+	position: relative;
+	z-index: 1;
+}
+
+.c-capabilities {
+	display: grid;
+	gap: var(--mt-grid-gap);
+	counter-reset: matech-capability;
+
+	@include mq(lg) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.c-capability {
+	counter-increment: matech-capability;
+	display: flex;
+	flex-direction: column;
+	padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+	border: 1px solid var(--mt-color-border);
+	border-radius: var(--mt-radius-xl);
+	background: linear-gradient(160deg, rgb(255 255 255 / 6%), rgb(255 255 255 / 2%));
+	backdrop-filter: blur(6px);
+	transition:
+		border-color var(--mt-duration) var(--mt-ease-out),
+		transform var(--mt-duration) var(--mt-ease-out);
+
+	&:hover {
+		border-color: rgb(242 194 0 / 40%);
+		transform: translateY(-4px);
+	}
+}
+
+.c-capability__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	margin-block-end: var(--mt-space-xl);
+}
+
+.c-capability__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 3.5rem;
+	height: 3.5rem;
+	border-radius: var(--mt-radius);
+	background: var(--mt-gold-500);
+	color: var(--mt-navy-900);
+
+	.c-icon {
+		width: 1.75rem;
+		height: 1.75rem;
+	}
+}
+
+.c-capability__number::before {
+	content: counter(matech-capability, decimal-leading-zero);
+}
+
+.c-capability__number {
+	font-family: var(--mt-font-mono);
+	font-size: 2rem;
+	font-weight: var(--mt-fw-bold);
+	line-height: 1;
+	color: rgb(255 255 255 / 12%);
+}
+
+.c-capability__title {
+	margin: 0 0 var(--mt-space-sm);
+	font-size: var(--mt-fs-h3);
+}
+
+.c-capability__text {
+	margin: 0 0 var(--mt-space-lg);
+	font-size: var(--mt-fs-lead);
+	line-height: 1.55;
+}
+
+.c-capability .c-checklist {
+
+	@include mq(md) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--mt-space-sm) var(--mt-space-lg);
+	}
+}
+
+.c-capability__action {
+	margin-block-start: auto;
+	padding-block-start: var(--mt-space-xl);
+}
+
+// Keep the decorative pattern behind the translucent panels quiet.
+.c-block-section--pattern .c-tech-pattern {
+	opacity: 0.45;
+}
+
+.c-block-section--pattern .c-tech-pattern__nodes,
+.c-project-feature .c-tech-pattern__nodes {
+	display: none;
+}

@@ -1,0 +1,282 @@
+// Site header + top bar
+// ----------------------------------------------------------------------------
+// Layout (flex order): brand · nav (desktop) · actions · menu toggle (mobile).
+// In the DOM the toggle precedes the nav so keyboard order is logical.
+// Sticky; on desktop it condenses from 80px to 68px once the page scrolls.
+// ----------------------------------------------------------------------------
+@use "../tools/mixins" as *;
+
+// --- Top bar (desktop only) --------------------------------------------------
+.c-topbar {
+	@include on-dark;
+	display: none;
+	background: var(--mt-navy-950);
+	font-size: var(--mt-fs-xs);
+
+	@include mq(lg) {
+		display: block;
+	}
+
+	a {
+		color: var(--mt-color-text);
+		text-decoration: none;
+
+		&:hover {
+			color: var(--mt-gold-400);
+		}
+	}
+}
+
+.c-topbar__inner {
+	display: flex;
+	align-items: center;
+	gap: var(--mt-space-xl);
+	min-height: 2.5rem;
+}
+
+.c-topbar__tagline {
+	margin: 0 auto 0 0;
+	font-weight: var(--mt-fw-semibold);
+	letter-spacing: 0.04em;
+	color: var(--mt-color-text-muted);
+}
+
+.c-topbar__contact {
+	@include reset-list;
+	display: flex;
+	align-items: center;
+	gap: var(--mt-space-xl);
+
+	li,
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--mt-space-xs);
+	}
+
+	.c-icon {
+		width: 0.9375rem;
+		height: 0.9375rem;
+		color: var(--mt-color-icon);
+	}
+}
+
+// --- Header ------------------------------------------------------------------
+.c-site-header {
+	position: sticky;
+	top: var(--mt-admin-bar);
+	z-index: var(--mt-z-header);
+	background: var(--mt-white);
+	border-block-end: 1px solid var(--mt-color-border);
+	transition: box-shadow var(--mt-duration) var(--mt-ease-out);
+
+	// Frosted glass on desktop only. Below lg it must stay off: a
+	// backdrop-filter turns the header into the containing block of the
+	// position:fixed mobile menu panel, collapsing it to header height.
+	@include mq(lg) {
+		background: rgb(255 255 255 / 94%);
+		backdrop-filter: saturate(180%) blur(14px);
+	}
+
+	&.is-scrolled {
+		box-shadow: var(--mt-shadow);
+
+		@include mq(lg) {
+			--mt-header-h: 4.25rem;
+		}
+	}
+}
+
+// Below 600px the WP admin bar scrolls away instead of staying fixed.
+@media (max-width: 600px) {
+
+	.admin-bar .c-site-header {
+		top: 0;
+	}
+}
+
+.c-site-header__inner {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: var(--mt-space-lg);
+	min-height: var(--mt-header-h);
+	transition: min-height var(--mt-duration) var(--mt-ease-out);
+
+	@include mq-down(lg) {
+
+		.no-js & {
+			flex-wrap: wrap;
+		}
+	}
+}
+
+// --- Brand: uploaded logo or MATECH wordmark --------------------------------
+.c-brand {
+	flex-shrink: 0;
+	margin-inline-end: auto;
+
+	@include mq(lg) {
+		margin-inline-end: 0;
+	}
+
+	.custom-logo-link,
+	.c-brand__logo-link {
+		display: block;
+	}
+
+	.custom-logo,
+	.c-brand__logo {
+		width: auto;
+		max-height: 2.5rem;
+		transition: max-height var(--mt-duration) var(--mt-ease-out);
+
+		@include mq(lg) {
+			max-height: 2.875rem;
+
+			.is-scrolled & {
+				max-height: 2.5rem;
+			}
+		}
+	}
+}
+
+.c-brand__wordmark {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: stretch;
+	color: var(--mt-color-heading);
+	line-height: 1;
+	text-decoration: none;
+
+	&:hover {
+		color: var(--mt-color-heading);
+	}
+}
+
+.c-brand__mark {
+	position: relative;
+	font-size: 1.625rem;
+	font-weight: var(--mt-fw-extrabold);
+	letter-spacing: 0.01em;
+
+	// Gold signal tick on the H, echoing the brand mark.
+	&::after {
+		position: absolute;
+		top: 0.05em;
+		inset-inline-end: -0.4em;
+		width: 0.24em;
+		height: 0.24em;
+		border-radius: 1px;
+		background: var(--mt-color-accent);
+		content: "";
+	}
+}
+
+.c-brand__sub {
+	margin-block-start: 0.3em;
+	font-size: 0.5625rem;
+	font-weight: var(--mt-fw-semibold);
+	letter-spacing: 0.42em;
+	text-transform: lowercase;
+	color: var(--mt-color-text-muted);
+}
+
+// --- Actions -------------------------------------------------------------------
+.c-site-header__actions {
+	display: none;
+	order: 1;
+	align-items: center;
+	gap: var(--mt-space-md);
+
+	@include mq(md) {
+		display: flex;
+	}
+}
+
+// --- Hamburger (mobile + tablet) ----------------------------------------------
+.c-menu-toggle {
+	display: inline-flex;
+	order: 2;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 1px solid var(--mt-color-border);
+	border-radius: var(--mt-radius);
+	background: var(--mt-white);
+	color: var(--mt-color-heading);
+	transition:
+		border-color var(--mt-duration-fast) var(--mt-ease-out),
+		background-color var(--mt-duration-fast) var(--mt-ease-out);
+
+	&:hover {
+		border-color: var(--mt-color-border-strong);
+	}
+
+	&[aria-expanded="true"] {
+		border-color: var(--mt-navy-800);
+		background: var(--mt-navy-800);
+		color: var(--mt-white);
+	}
+
+	// Without JS the menu is always visible, so the toggle is useless.
+	.no-js & {
+		display: none;
+	}
+
+	@include mq(lg) {
+		display: none;
+	}
+}
+
+.c-menu-toggle__bars {
+	position: relative;
+	display: block;
+	width: 1.25rem;
+	height: 0.875rem;
+
+	span {
+		position: absolute;
+		inset-inline-start: 0;
+		width: 100%;
+		height: 2px;
+		border-radius: 2px;
+		background: currentcolor;
+		transition:
+			transform var(--mt-duration) var(--mt-ease-out),
+			opacity var(--mt-duration-fast) var(--mt-ease-out),
+			top var(--mt-duration) var(--mt-ease-out);
+
+		&:nth-child(1) {
+			top: 0;
+		}
+
+		&:nth-child(2) {
+			top: calc(50% - 1px);
+			width: 70%;
+		}
+
+		&:nth-child(3) {
+			top: calc(100% - 2px);
+		}
+	}
+
+	[aria-expanded="true"] & span {
+
+		&:nth-child(1) {
+			top: calc(50% - 1px);
+			transform: rotate(45deg);
+		}
+
+		&:nth-child(2) {
+			opacity: 0;
+		}
+
+		&:nth-child(3) {
+			top: calc(50% - 1px);
+			transform: rotate(-45deg);
+		}
+	}
+}

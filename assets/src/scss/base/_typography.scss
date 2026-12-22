@@ -1,0 +1,191 @@
+// Typography: element defaults + type-scale classes.
+// Use the .t-* classes when the visual size must differ from the semantic
+// heading level (e.g. an <h2> styled as display text). Never skip heading
+// levels to get a size.
+
+body {
+	font-family: var(--mt-font-sans);
+	font-size: var(--mt-fs-base);
+	font-optical-sizing: auto; // Inter's opsz axis: display cut at large sizes.
+	font-feature-settings: "cv11", "ss01"; // Single-storey a, open digits.
+	line-height: var(--mt-lh-body);
+	color: var(--mt-color-text);
+	background: var(--mt-color-bg);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	margin: 0 0 0.5em;
+	font-weight: var(--mt-fw-bold);
+	line-height: var(--mt-lh-heading);
+	color: var(--mt-color-heading);
+	text-wrap: balance;
+}
+
+h1 {
+	font-size: var(--mt-fs-h1);
+	line-height: var(--mt-lh-tight);
+	letter-spacing: var(--mt-ls-heading);
+}
+
+h2 {
+	font-size: var(--mt-fs-h2);
+	letter-spacing: var(--mt-ls-heading);
+}
+
+h3 {
+	font-size: var(--mt-fs-h3);
+	letter-spacing: var(--mt-ls-snug);
+}
+
+h4 {
+	font-size: var(--mt-fs-h4);
+	line-height: var(--mt-lh-snug);
+}
+
+h5 {
+	font-size: var(--mt-fs-lead);
+	line-height: var(--mt-lh-snug);
+}
+
+h6 {
+	font-size: var(--mt-fs-base);
+	line-height: var(--mt-lh-snug);
+}
+
+p {
+	margin: 0 0 1em;
+	text-wrap: pretty;
+}
+
+a {
+	color: var(--mt-color-link);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+	transition: color var(--mt-duration-fast) var(--mt-ease-out);
+
+	&:hover {
+		color: var(--mt-color-link-hover);
+	}
+}
+
+strong,
+b {
+	font-weight: var(--mt-fw-bold);
+}
+
+small {
+	font-size: var(--mt-fs-sm);
+}
+
+address {
+	font-style: normal;
+}
+
+code,
+kbd,
+pre {
+	font-family: var(--mt-font-mono);
+	font-size: 0.9em;
+}
+
+::selection {
+	background: var(--mt-gold-400);
+	color: var(--mt-navy-900);
+}
+
+// --- Type-scale classes -----------------------------------------------------
+
+.t-display {
+	font-size: var(--mt-fs-display);
+	font-weight: var(--mt-fw-bold);
+	line-height: 1.02;
+	letter-spacing: var(--mt-ls-display);
+}
+
+// Heading looks for any element (weight + colour included, so they work
+// on <p>, <span> etc. as well as on headings).
+.t-display,
+.t-h1,
+.t-h2,
+.t-h3,
+.t-h4 {
+	font-weight: var(--mt-fw-bold);
+	color: var(--mt-color-heading);
+	text-wrap: balance;
+}
+
+.t-h1 {
+	font-size: var(--mt-fs-h1);
+	line-height: var(--mt-lh-tight);
+	letter-spacing: var(--mt-ls-heading);
+}
+
+.t-h2 {
+	font-size: var(--mt-fs-h2);
+	line-height: var(--mt-lh-heading);
+	letter-spacing: var(--mt-ls-heading);
+}
+
+.t-h3 {
+	font-size: var(--mt-fs-h3);
+	line-height: 1.2;
+	letter-spacing: var(--mt-ls-snug);
+}
+
+.t-h4 {
+	font-size: var(--mt-fs-h4);
+	line-height: var(--mt-lh-snug);
+}
+
+.t-lead,
+.is-style-matech-lead {
+	max-width: var(--mt-measure);
+	font-size: var(--mt-fs-lead);
+	line-height: 1.6;
+	color: var(--mt-color-text-muted);
+}
+
+.t-body {
+	font-size: var(--mt-fs-base);
+}
+
+.t-small {
+	font-size: var(--mt-fs-sm);
+}
+
+.t-caption {
+	font-size: var(--mt-fs-xs);
+	color: var(--mt-color-text-muted);
+}
+
+.t-eyebrow {
+	font-size: var(--mt-fs-eyebrow);
+	font-weight: var(--mt-fw-bold);
+	line-height: 1.4;
+	letter-spacing: var(--mt-ls-eyebrow);
+	text-transform: uppercase;
+	color: var(--mt-color-eyebrow);
+}
+
+.t-muted {
+	color: var(--mt-color-text-muted);
+}
+
+.t-mono {
+	font-family: var(--mt-font-mono);
+	letter-spacing: 0;
+}
+
+// Gold highlight underline for a key phrase inside a heading.
+.t-highlight {
+	background-image: linear-gradient(var(--mt-color-accent), var(--mt-color-accent));
+	background-repeat: no-repeat;
+	background-position: 0 92%;
+	background-size: 100% 0.14em;
+	box-decoration-break: clone;
+}

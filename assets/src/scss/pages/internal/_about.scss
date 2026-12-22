@@ -1,0 +1,188 @@
+// About page: facts card, vision/mission pillars, markets grid.
+@use "../../tools/mixins" as *;
+
+// Key facts (definition list card).
+.c-facts {
+	display: grid;
+	margin: 0;
+	overflow: hidden;
+	border: 1px solid var(--mt-color-border);
+	border-radius: var(--mt-radius-xl);
+	background: var(--mt-white);
+	box-shadow: var(--mt-shadow-lg);
+
+	@include mq(sm) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.c-facts__item {
+	display: flex;
+	flex-direction: column-reverse;
+	justify-content: flex-end;
+	gap: var(--mt-space-2xs);
+	padding: var(--mt-space-xl);
+	border-block-end: 1px solid var(--mt-color-border);
+
+	@include mq(sm) {
+
+		&:nth-child(odd) {
+			border-inline-end: 1px solid var(--mt-color-border);
+		}
+
+		&:nth-last-child(-n + 2) {
+			border-block-end: 0;
+		}
+	}
+
+	dt {
+		font-size: var(--mt-fs-eyebrow);
+		font-weight: var(--mt-fw-bold);
+		letter-spacing: var(--mt-ls-eyebrow);
+		text-transform: uppercase;
+		color: var(--mt-color-eyebrow);
+	}
+
+	dd {
+		margin: 0;
+		font-size: var(--mt-fs-h4);
+		font-weight: var(--mt-fw-bold);
+		line-height: var(--mt-lh-snug);
+		color: var(--mt-color-heading);
+	}
+
+	&:first-child dd {
+		font-size: var(--mt-fs-h2);
+		letter-spacing: var(--mt-ls-display);
+	}
+}
+
+// Pillars (vision / mission; dark variant on navy sections).
+.c-pillar {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--mt-space-md);
+	padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+	overflow: hidden;
+	border: 1px solid var(--mt-color-border);
+	border-radius: var(--mt-radius-xl);
+	background: var(--mt-white);
+
+	&::before {
+		position: absolute;
+		top: 0;
+		inset-inline-start: 0;
+		width: 3rem;
+		height: 3px;
+		background: var(--mt-color-accent);
+		content: "";
+	}
+
+	p {
+		margin: 0;
+		color: var(--mt-color-text);
+	}
+}
+
+.c-pillar__head {
+	display: flex;
+	align-items: center;
+	gap: var(--mt-space-md);
+}
+
+.c-pillar__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 3rem;
+	height: 3rem;
+	border-radius: var(--mt-radius);
+	background: var(--mt-navy-800);
+	color: var(--mt-gold-500);
+}
+
+.c-pillar__title {
+	margin: 0;
+	font-size: var(--mt-fs-h3);
+}
+
+.c-pillar__rows {
+	display: grid;
+	gap: var(--mt-space-md);
+	margin: 0;
+}
+
+.c-pillar__row {
+	padding: var(--mt-space-md) var(--mt-space-lg);
+	border-radius: var(--mt-radius);
+	background: var(--mt-color-bg-subtle);
+
+	dt {
+		margin-block-end: var(--mt-space-2xs);
+		font-size: var(--mt-fs-eyebrow);
+		font-weight: var(--mt-fw-bold);
+		letter-spacing: var(--mt-ls-eyebrow);
+		text-transform: uppercase;
+		color: var(--mt-color-eyebrow);
+	}
+
+	dd {
+		margin: 0;
+		font-size: var(--mt-fs-lead);
+		font-weight: var(--mt-fw-medium);
+		line-height: 1.5;
+		color: var(--mt-color-heading);
+	}
+}
+
+.c-pillar__action {
+	margin-block-start: auto;
+	padding-block-start: var(--mt-space-sm);
+}
+
+.c-pillar--dark {
+	@include on-dark;
+	border-color: var(--mt-color-border);
+	background: linear-gradient(160deg, rgb(255 255 255 / 6%), rgb(255 255 255 / 2%));
+
+	.c-pillar__icon {
+		background: var(--mt-gold-500);
+		color: var(--mt-navy-900);
+	}
+}
+
+.c-pillars-dark {
+	overflow: hidden;
+
+	.c-tech-pattern {
+		opacity: 0.4;
+	}
+
+	.c-tech-pattern__nodes {
+		display: none;
+	}
+}
+
+.c-pillars-dark__inner {
+	position: relative;
+	z-index: 1;
+}
+
+// Markets grid: 4 tiles.
+.c-sectors--4 {
+
+	@include mq(lg) {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+// Editor content placed inside designed sections.
+.c-entry-content--inline {
+	max-width: none;
+	margin-block-start: var(--mt-space-lg);
+}
+
+.c-entry-content--below {
+	margin-block-start: var(--mt-space-2xl);
+}

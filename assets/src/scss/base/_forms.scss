@@ -1,0 +1,59 @@
+// Base form controls. The quote form adds its own layout later.
+
+label {
+	display: block;
+	margin-block-end: var(--mt-space-xs);
+	font-size: var(--mt-fs-sm);
+	font-weight: var(--mt-fw-semibold);
+	color: var(--mt-color-heading);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+input[type="search"],
+input[type="number"],
+select,
+textarea {
+	width: 100%;
+	min-height: 3rem;
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--mt-color-border-strong);
+	border-radius: var(--mt-radius);
+	background: var(--mt-white);
+	color: var(--mt-neutral-900);
+	transition:
+		border-color var(--mt-duration-fast) var(--mt-ease-out),
+		box-shadow var(--mt-duration-fast) var(--mt-ease-out);
+
+	&:hover {
+		border-color: var(--mt-neutral-400);
+	}
+
+	&:focus {
+		border-color: var(--mt-navy-500);
+		box-shadow: 0 0 0 4px rgb(43 108 196 / 16%);
+		outline: none;
+	}
+
+	&[aria-invalid="true"] {
+		border-color: var(--mt-error-600);
+		box-shadow: 0 0 0 4px rgb(180 35 24 / 12%);
+	}
+
+	&:disabled {
+		background: var(--mt-neutral-100);
+		cursor: not-allowed;
+	}
+}
+
+textarea {
+	min-height: 9rem;
+	resize: vertical;
+}
+
+::placeholder {
+	color: var(--mt-neutral-400);
+	opacity: 1;
+}

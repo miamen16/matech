@@ -1,0 +1,54 @@
+// Motion utilities
+// ----------------------------------------------------------------------------
+// Scroll reveal:  data-reveal="up" (default) | "fade" | "scale"
+//   Put data-reveal-group on a parent to stagger its [data-reveal] children.
+//   Content is only hidden once reveal.js has started (html.has-reveal),
+//   so nothing stays invisible if JavaScript fails. Disabled for
+//   prefers-reduced-motion (reveal.js never adds .has-reveal then).
+// Hover:  .u-hover-lift  .u-hover-zoom (scales an inner <img>)
+// ----------------------------------------------------------------------------
+
+.has-reveal [data-reveal] {
+	opacity: 0;
+	transform: translateY(24px);
+	transition:
+		opacity var(--mt-duration-slower) var(--mt-ease-out),
+		transform var(--mt-duration-slower) var(--mt-ease-out);
+	transition-delay: var(--reveal-delay, 0ms);
+}
+
+.has-reveal [data-reveal="fade"] {
+	transform: none;
+}
+
+.has-reveal [data-reveal="scale"] {
+	transform: scale(0.96);
+}
+
+.has-reveal [data-reveal].is-revealed {
+	opacity: 1;
+	transform: none;
+}
+
+.u-hover-lift {
+	transition:
+		transform var(--mt-duration) var(--mt-ease-out),
+		box-shadow var(--mt-duration) var(--mt-ease-out);
+
+	&:hover {
+		box-shadow: var(--mt-shadow-lg);
+		transform: translateY(-4px);
+	}
+}
+
+.u-hover-zoom {
+	overflow: hidden;
+
+	img {
+		transition: transform var(--mt-duration-slower) var(--mt-ease-out);
+	}
+
+	&:hover img {
+		transform: scale(1.05);
+	}
+}

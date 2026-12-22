@@ -1,0 +1,24 @@
+// Containers: centred content width with fluid side gutters.
+//   .l-container          1240px  default for all sections
+//   .l-container--narrow   760px  reading width (articles, forms)
+//   .l-container--wide    1440px  feature sections, logo walls
+//   .l-container--full     100%   edge to edge (keeps gutters)
+
+.l-container {
+	width: 100%;
+	max-width: calc(var(--mt-container) + (2 * var(--mt-gutter)));
+	margin-inline: auto;
+	padding-inline: var(--mt-gutter);
+}
+
+.l-container--narrow {
+	max-width: calc(var(--mt-container-narrow) + (2 * var(--mt-gutter)));
+}
+
+.l-container--wide {
+	max-width: calc(var(--mt-container-wide) + (2 * var(--mt-gutter)));
+}
+
+.l-container--full {
+	max-width: none;
+}

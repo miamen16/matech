@@ -1,0 +1,126 @@
+// Inner-page hero (dark context)
+// Navy gradient + blueprint grid + fiber-light pattern, gold signal line
+// at the base. Breadcrumbs, eyebrow, H1 and intro sit above the art.
+@use "../tools/mixins" as *;
+
+.c-page-hero {
+	@include on-dark;
+	position: relative;
+	overflow: hidden;
+	padding-block: clamp(3.5rem, 2.5rem + 5vw, 6.5rem);
+	background:
+		radial-gradient(ellipse 60% 80% at 100% 0%, rgb(43 108 196 / 28%), transparent 70%),
+		linear-gradient(160deg, var(--mt-navy-950) 0%, var(--mt-navy-900) 55%, var(--mt-navy-800) 100%);
+
+	// Gold signal line.
+	&::after {
+		position: absolute;
+		bottom: 0;
+		inset-inline-start: 0;
+		width: min(14rem, 35%);
+		height: 3px;
+		background: linear-gradient(90deg, var(--mt-gold-500), var(--mt-gold-400));
+		content: "";
+	}
+
+	.c-tech-pattern {
+		opacity: 0.4;
+
+		@include mq(lg) {
+			inset-inline-start: 35%;
+			width: 65%;
+			opacity: 1;
+		}
+	}
+}
+
+.c-page-hero__media {
+	position: absolute;
+	inset: 0;
+
+	&::after {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(90deg, rgb(6 15 36 / 94%) 0%, rgb(6 15 36 / 70%) 55%, rgb(6 15 36 / 40%) 100%);
+		content: "";
+	}
+}
+
+.c-page-hero__image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.c-page-hero__inner {
+	position: relative;
+	z-index: 1;
+}
+
+.c-page-hero__eyebrow {
+	display: flex;
+	align-items: center;
+	gap: var(--mt-space-sm);
+	margin: 0 0 var(--mt-space-md);
+	font-size: var(--mt-fs-eyebrow);
+	font-weight: var(--mt-fw-bold);
+	letter-spacing: var(--mt-ls-eyebrow);
+	text-transform: uppercase;
+	color: var(--mt-color-eyebrow);
+
+	&::before {
+		width: 1.75rem;
+		height: 2px;
+		background: var(--mt-color-accent);
+		content: "";
+	}
+}
+
+.c-page-hero__title {
+	max-width: 52rem;
+	margin: 0;
+	font-size: var(--mt-fs-h1);
+	line-height: var(--mt-lh-tight);
+	letter-spacing: var(--mt-ls-heading);
+	color: var(--mt-color-heading);
+}
+
+.c-page-hero__intro {
+	max-width: 44rem;
+	margin-block-start: var(--mt-space-lg);
+	font-size: var(--mt-fs-lead);
+	line-height: 1.6;
+	color: var(--mt-color-text);
+
+	p:last-child {
+		margin-block-end: 0;
+	}
+}
+
+.c-page-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mt-space-sm);
+	margin-block-start: var(--mt-space-xl);
+}
+
+// Split hero: text + visual panel (solution domains, services, products).
+.c-page-hero--split .c-page-hero__inner {
+	display: grid;
+	gap: var(--mt-space-2xl);
+	align-items: center;
+
+	@include mq(lg) {
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+		gap: var(--mt-space-3xl);
+	}
+}
+
+.c-page-hero__visual {
+	width: min(100%, 28rem);
+	margin-inline: auto;
+
+	@include mq(lg) {
+		margin-inline-end: 0;
+	}
+}

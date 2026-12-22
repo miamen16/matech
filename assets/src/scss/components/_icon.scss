@@ -1,0 +1,19 @@
+// SVG icons from the inline sprite (assets/icons/sprite.svg).
+
+.c-icon {
+	display: inline-block;
+	flex-shrink: 0;
+	width: 1.25em;
+	height: 1.25em;
+	vertical-align: middle;
+}
+
+// Directional icons mirror in right-to-left languages.
+[dir="rtl"] {
+
+	.c-icon--arrow-right,
+	.c-icon--chevron-right,
+	.c-icon--chevron-left {
+		transform: scaleX(-1);
+	}
+}

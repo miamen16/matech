@@ -1,0 +1,66 @@
+// Statement: a highlighted quote such as the company vision.
+
+.c-statement {
+	margin: var(--mt-space-xl) 0;
+	padding: var(--mt-space-lg) var(--mt-space-xl);
+	border-inline-start: 3px solid var(--mt-color-accent);
+	border-radius: 0 var(--mt-radius) var(--mt-radius) 0;
+	background: var(--mt-color-bg-subtle);
+}
+
+[dir="rtl"] .c-statement {
+	border-radius: var(--mt-radius) 0 0 var(--mt-radius);
+}
+
+.c-statement__label {
+	margin: 0 0 var(--mt-space-xs);
+	font-size: var(--mt-fs-eyebrow);
+	font-weight: var(--mt-fw-bold);
+	letter-spacing: var(--mt-ls-eyebrow);
+	text-transform: uppercase;
+	color: var(--mt-color-eyebrow);
+}
+
+.c-statement__text {
+	margin: 0;
+
+	p {
+		margin: 0;
+		font-size: var(--mt-fs-h4);
+		font-weight: var(--mt-fw-semibold);
+		line-height: var(--mt-lh-snug);
+		color: var(--mt-color-heading);
+	}
+}
+
+// Quote block, "Statement" style (block editor): same look; the citation
+// is shown above the text as the label (e.g. "Our vision").
+.wp-block-quote.is-style-matech-statement {
+	display: flex;
+	flex-direction: column;
+	margin: var(--mt-space-xl) 0;
+	padding: var(--mt-space-lg) var(--mt-space-xl);
+	border-inline-start: 3px solid var(--mt-color-accent);
+	border-radius: 0 var(--mt-radius) var(--mt-radius) 0;
+	background: var(--mt-color-bg-subtle);
+
+	p {
+		margin: 0;
+		font-size: var(--mt-fs-h4);
+		font-style: normal;
+		font-weight: var(--mt-fw-semibold);
+		line-height: var(--mt-lh-snug);
+		color: var(--mt-color-heading);
+	}
+
+	cite {
+		order: -1;
+		margin: 0 0 var(--mt-space-xs);
+		font-size: var(--mt-fs-eyebrow);
+		font-style: normal;
+		font-weight: var(--mt-fw-bold);
+		letter-spacing: var(--mt-ls-eyebrow);
+		text-transform: uppercase;
+		color: var(--mt-color-eyebrow);
+	}
+}
